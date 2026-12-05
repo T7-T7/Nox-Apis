@@ -5,7 +5,7 @@ import LoginActions from "@/components/login-actions";
 type SearchParams = Promise<{ error?: string; next?: string }>;
 
 function safeNext(value?: string) {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
 }
 
 function errorMessage(code?: string) {
@@ -26,14 +26,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
       <section className="login-main">
         <div className="login-top">
           <Link href="/" className="brand" aria-label="Nox الصفحة الرئيسية">
-            <span className="brand-word"><strong>NOX</strong><small>NEXUS OF XPERIENCE</small></span>
+            <span className="brand-word"><small>NEXUS OF XPERIENCE</small><strong>NOX</strong></span>
             <span className="brand-symbol"><Image src="/brand/logo_nox.png" alt="NOX" width={40} height={40} priority /></span>
           </Link>
           <Link className="login-top-link button button-secondary" href="/">العودة إلى الرئيسية</Link>
         </div>
 
         <div className="login-content">
-          <div className="login-emblem"><Image src="/brand/logo_nox.png" alt="NOX" width={84} height={84} priority /></div>
+          <div className="login-emblem"><Image src="/brand/logo_nox.png" alt="شعار Nox" width={68} height={68} priority /></div>
           <div className="login-eyebrow"><i /> حساب Nox</div>
           <h1>مرحبًا بعودتك.</h1>
           <p className="login-description">سجّل الدخول للوصول إلى مساحة عملك وإدارة مفاتيح API واستخدام خدمات Nox.</p>
@@ -52,7 +52,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           <h2>مساحة واحدة.<br /><span>كل أدواتك البرمجية.</span></h2>
           <p>إدارة مركزية لمفاتيح الوصول وخدمات API، مع تجربة مصممة للمطورين وصنّاع المنتجات.</p>
           <div className="login-terminal">
-            <div className="login-terminal-head"><span className="login-terminal-dots"><i /><i /><i /></span><span>NOX / REQUEST OVERVIEW</span></div>
+            <div className="login-terminal-head"><span className="login-terminal-dots"><i/><i/><i/></span><span>NOX / REQUEST OVERVIEW</span></div>
             <div className="login-terminal-body">
               <div className="login-terminal-line"><strong>AUTHENTICATION</strong><span>READY</span></div>
               <div className="login-terminal-line"><span>Provider</span><span>OAuth 2.0</span></div>

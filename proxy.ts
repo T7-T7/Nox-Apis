@@ -44,7 +44,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (authRoute && claims) {
-    return copyCookies(response, NextResponse.redirect(new URL("/", request.url)));
+    return copyCookies(response, NextResponse.redirect(new URL("/dashboard", request.url)));
   }
 
   return response;

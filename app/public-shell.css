@@ -135,3 +135,29 @@
   .login-emblem { width: 72px; height: 72px; margin-bottom: 21px; }
   .login-emblem img { width: 72px; height: 72px; }
 }
+
+/* Final requested refinements */
+.brand-word { gap: 5px; }
+.brand-word small { order: 1; }
+.brand-word strong { order: 2; }
+.public-sidebar {
+  background: var(--bg);
+  border-left: 1px solid #343434;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.footer-bottom { justify-content: flex-start; }
+.login-content { margin: auto; padding-block: 0; }
+.login-emblem {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 25px;
+}
+.login-emblem img { width: 68px; height: 68px; object-fit: contain; display: block; }
+@media (max-width: 850px) {
+  .login-content { margin: auto; padding-block: 0; }
+  .login-emblem { width: 68px; height: 68px; margin: 0 auto 22px; }
+  .login-emblem img { width: 68px; height: 68px; }
+}
