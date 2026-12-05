@@ -122,21 +122,18 @@ button, input { font: inherit; }
 .step-number { color: var(--faint); font: 11px var(--font-mono); }
 .step-row h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
 .step-row p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
-.step-arrow { color: var(--faint); }
-.step-arrow svg { width: 17px; height: 17px; transform: scaleX(-1); }
 .step-check { width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid #294c36; border-radius: 50%; color: var(--green); }
 .step-check svg { width: 13px; height: 13px; }
 .services-section { padding-top: 120px; padding-bottom: 120px; }
 .services-heading { margin-bottom: 37px; }
 .services-list { border-top: 1px solid var(--border); }
-.service-row { min-height: 86px; display: grid; grid-template-columns: 42px 1.05fr 1.15fr 1.35fr 20px; align-items: center; gap: 17px; border-bottom: 1px solid var(--border); transition: background .18s; }
+.service-row { min-height: 86px; display: grid; grid-template-columns: 42px 1.05fr 1.15fr 1.35fr; align-items: center; gap: 17px; border-bottom: 1px solid var(--border); transition: background .18s; }
 .service-row:hover { background: #080808; }
 .service-number { color: var(--faint); font: 10px var(--font-mono); }
 .service-main h3 { margin: 0 0 5px; font: 600 14px var(--font-en); }
 .service-main > span { color: var(--muted); font-size: 10px; }
 .service-note { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 .service-endpoint { justify-self: start; max-width: 100%; overflow-wrap: anywhere; color: #a1a1a1; font: 10px/1.7 var(--font-mono); direction: ltr; text-align: left; }
-.service-arrow { color: var(--faint); }
 .services-footnote { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: var(--faint); font-size: 10px; }
 .footnote-dot { width: 5px; height: 5px; background: #777; }
 .developer-section { border-block: 1px solid var(--border); background: #080808; }
@@ -179,7 +176,7 @@ button, input { font: inherit; }
   .hero-visual { justify-self: center; max-width: 600px; }
   .hero-index { bottom: 26px; }
   .solution-inner, .developer-grid { gap: 48px; }
-  .service-row { grid-template-columns: 32px 1fr 1.3fr 20px; }
+  .service-row { grid-template-columns: 32px 1fr 1.3fr; }
   .service-note { display: none; }
 }
 @media (max-width: 640px) {
@@ -220,12 +217,11 @@ button, input { font: inherit; }
   .step-row { min-height: 92px; gap: 10px; }
   .step-row p { font-size: 10px; }
   .services-heading { margin-bottom: 24px; }
-  .service-row { min-height: 83px; grid-template-columns: 26px 1fr 18px; gap: 10px; }
+  .service-row { min-height: 83px; grid-template-columns: 26px 1fr; gap: 10px; }
   .service-main h3 { font-size: 13px; }
   .service-main > span { font-size: 9px; }
   .service-endpoint { grid-column: 2 / 3; grid-row: 2; margin-top: -18px; font-size: 8px; }
-  .service-arrow { grid-column: 3; grid-row: 1 / 3; }
-  .services-footnote { align-items: flex-start; font-size: 9px; line-height: 1.8; }
+    .services-footnote { align-items: flex-start; font-size: 9px; line-height: 1.8; }
   .code-window pre { padding: 19px 15px; font-size: 9px; }
   .developer-grid { gap: 28px; }
   .final-cta { padding-block: 82px; }

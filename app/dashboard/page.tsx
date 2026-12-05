@@ -112,9 +112,9 @@ export default async function DashboardOverviewPage() {
           <section className="dashboard-section">
             <div className="dashboard-section-heading"><div><span className="dashboard-kicker">GET STARTED</span><h2>ابدأ من هنا</h2></div><p>المراجع الأساسية للاتصال بالخدمات وفهم طريقة استخدامها.</p></div>
             <div className="dashboard-action-grid">
-              <Link href="/api/openapi.json" className="dashboard-action-card"><span className="dashboard-action-icon">{"{}"}</span><strong>مرجع API</strong><small>راجع المسارات وطرق الطلب والاستجابة.</small><span className="dashboard-action-arrow">↗</span></Link>
-              <Link href="/docs.md" className="dashboard-action-card"><span className="dashboard-action-icon">≡</span><strong>التوثيق</strong><small>ابدأ بخطوات التكامل ومتطلبات الخدمات.</small><span className="dashboard-action-arrow">↗</span></Link>
-              <Link href="/" className="dashboard-action-card"><span className="dashboard-action-icon">⌂</span><strong>استكشف Nox</strong><small>اعرف الخدمات المتاحة وطريقة عمل المنصة.</small><span className="dashboard-action-arrow">↗</span></Link>
+              <Link href="/api/openapi.json" className="dashboard-action-card"><span className="dashboard-action-icon">{"{}"}</span><strong>مرجع API</strong><small>راجع المسارات وطرق الطلب والاستجابة.</small></Link>
+              <Link href="/docs.md" className="dashboard-action-card"><span className="dashboard-action-icon">≡</span><strong>التوثيق</strong><small>ابدأ بخطوات التكامل ومتطلبات الخدمات.</small></Link>
+              <Link href="/" className="dashboard-action-card"><span className="dashboard-action-icon">⌂</span><strong>استكشف Nox</strong><small>اعرف الخدمات المتاحة وطريقة عمل المنصة.</small></Link>
             </div>
           </section>
 
