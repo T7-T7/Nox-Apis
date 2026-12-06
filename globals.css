@@ -245,3 +245,16 @@ a:visited { color: inherit; }
 button, input, textarea, select { accent-color: #d4d4d4; }
 button { -webkit-appearance: none; appearance: none; }
 ::selection { color: #000; background: #d4d4d4; }
+
+/* Keep white primary links readable even after they become visited. */
+.nox-home a.button-primary,
+.nox-home a.button-primary:visited,
+.nox-home a.button-primary:hover,
+.nox-home a.button-primary:focus-visible {
+  color: #000 !important;
+  -webkit-text-fill-color: #000;
+}
+.nox-home a.button-primary * {
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
