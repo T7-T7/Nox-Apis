@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import AccountNavigation from "@/components/account-navigation";
 
 type Profile = { name: string; email: string; avatar: string | null; provider: string; createdAt: string };
 const css = `
-.nox-settings{--border:#252525;--muted:#969696;min-height:100vh;width:min(900px,calc(100% - 40px));margin:auto;padding:58px 0 32px;color:#ededed;font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif}
+.nox-settings{--border:#252525;--muted:#969696;min-height:calc(100vh - 68px);width:min(900px,calc(100% - 40px));margin:auto;padding:42px 0 32px;color:#ededed;font-family:Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,sans-serif}
 .nox-settings *{box-sizing:border-box}.ns-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;border-bottom:1px solid var(--border)}
 .ns-kicker,.ns-caption,.ns-footer{color:#666;font:500 10px/1.5 "Geist Mono",Consolas,monospace;letter-spacing:1px}
 .ns-heading h1{margin:12px 0 7px;font-size:30px;font-weight:650}.ns-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
@@ -75,7 +76,7 @@ export default function SettingsPage() {
   const joined = profile ? new Intl.DateTimeFormat("ar", { year: "numeric", month: "long", day: "numeric" }).format(new Date(profile.createdAt)) : "—";
   const initial = (profile?.name || profile?.email || "N").slice(0, 1).toUpperCase();
 
-  return <main className="nox-settings" dir="rtl">
+  return <><AccountNavigation name={savedName || profile?.name || ""} email={profile?.email || ""} avatarUrl={profile?.avatar || null} /><main className="nox-settings" dir="rtl">
     <style>{css}</style>
     <header className="ns-heading"><div><span className="ns-kicker">ACCOUNT / PREFERENCES</span><h1>إعدادات الحساب</h1><p>إدارة بيانات حسابك الأساسية في Nox.</p></div><span className="ns-mark">N.</span></header>
     {loading ? <><section className="ns-panel"><div className="ns-panel-head"><div><span className="ns-index">01</span><h2>الملف الشخصي</h2></div></div><p style={{color:"#777",fontSize:12}}>جارٍ تحميل بيانات الحساب...</p></section></> : profile ? <>
@@ -93,5 +94,5 @@ export default function SettingsPage() {
       </section>
     </> : <section className="ns-panel"><p style={{color:"#aaa",fontSize:13}}>لم نتمكن من قراءة بيانات الحساب.</p></section>}
     <footer className="ns-footer"><span>NOX ACCOUNT SETTINGS</span><span>© 2026 Bmg, Inc.</span></footer>
-  </main>;
+  </main></>;
 }
