@@ -35,7 +35,7 @@ const css = `
 .ns-field input{width:100%;height:44px;padding:0 13px;border:1px solid #383838;border-radius:9px;background:#050505;color:#eee;outline:0;font-size:12px}
 .ns-field input:focus{border-color:#888}.ns-field input:read-only{color:#999}
 .ns-actions{display:flex;justify-content:flex-start;margin-top:19px}
-.ns-button{min-height:42px;padding:0 18px;border:1px solid #ededed;border-radius:9px;background:#ededed;color:#080808;font-size:12px;font-weight:650;cursor:pointer}
+.ns-button{min-height:42px;padding:0 18px;border:1px solid #ededed;border-radius:9px;background:#ededed;color:#080808;-webkit-text-fill-color:#080808;font-size:12px;font-weight:650;cursor:pointer}.ns-button:enabled{color:#080808;-webkit-text-fill-color:#080808}.ns-button:disabled{color:#080808;-webkit-text-fill-color:#080808}
 .ns-button:disabled{opacity:.45;cursor:not-allowed}
 .ns-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid #242424}
 .ns-row:first-child{padding-top:2px}.ns-row:last-child{border-bottom:0;padding-bottom:2px}
