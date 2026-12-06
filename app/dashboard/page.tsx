@@ -27,11 +27,11 @@ async function getAuthenticatedUser() {
 }
 
 const services = [
-  { name: "GPTFree", category: "TEXT GENERATION", description: "توليد النصوص والمحادثة", endpoint: "/api/v1/ai/gptfree", icon: "T" },
-  { name: "Gemini", category: "TEXT GENERATION", description: "توليد النصوص", endpoint: "/api/v1/ai/gemini", icon: "G" },
-  { name: "ChatGPT", category: "CONVERSATION", description: "محادثات الذكاء الاصطناعي", endpoint: "/api/v1/ai/chatgpt", icon: "C" },
-  { name: "Star X", category: "IMAGE GENERATION", description: "إنشاء الصور", endpoint: "/api/v1/ai/star-x", icon: "S" },
-  { name: "Image Analysis", category: "VISION", description: "فهم الصور وتحليلها", endpoint: "/api/v1/ai/image-analysis-tool", icon: "V" },
+  { name: "GPTFree", description: "توليد النصوص والمحادثة", endpoint: "/api/v1/ai/gptfree", type: "نصوص ومحادثة", icon: "G" },
+  { name: "Gemini", description: "توليد النصوص", endpoint: "/api/v1/ai/gemini", type: "توليد نصوص", icon: "G" },
+  { name: "ChatGPT", description: "محادثات الذكاء الاصطناعي", endpoint: "/api/v1/ai/chatgpt", type: "محادثة", icon: "C" },
+  { name: "Star X", description: "إنشاء الصور", endpoint: "/api/v1/ai/star-x", type: "صور", icon: "S" },
+  { name: "Image Analysis", description: "فهم الصور وتحليلها", endpoint: "/api/v1/ai/image-analysis-tool", type: "تحليل الصور", icon: "V" },
 ];
 
 export default async function DashboardOverviewPage() {
@@ -43,73 +43,60 @@ export default async function DashboardOverviewPage() {
     typeof meta.picture === "string" ? meta.picture : null;
   const provider = user.app_metadata?.provider === "google" ? "Google" :
     user.app_metadata?.provider === "github" ? "GitHub" : "حساب خارجي";
+  const joinedAt = user.created_at ? new Date(user.created_at).toLocaleDateString("ar-EG", { year: "numeric", month: "long" }) : null;
 
   return <main className="nox-overview" dir="rtl">
-    <AccountNavigation name={name} email={user.email ?? ""} avatarUrl={avatarUrl} />
+    <AccountNavigation title="نظرة عامة" name={name} email={user.email ?? ""} avatarUrl={avatarUrl} />
     <div className="overview-content">
-      <div className="overview-breadcrumb"><span>مساحة العمل</span><i>/</i><strong>نظرة عامة</strong></div>
-      <section className="overview-hero">
-        <div className="overview-hero-copy">
-          <span className="overview-eyebrow"><i /> NOX DEVELOPER WORKSPACE</span>
-          <h1>كل شيء يبدأ <span>من هنا.</span></h1>
-          <p>مرحبًا {name}، هذه نظرة سريعة على حسابك وخدمات Nox المتاحة لك.</p>
+      <section className="overview-welcome">
+        <div className="overview-welcome-copy">
+          <span className="overview-eyebrow">مساحة عمل NOX</span>
+          <h1>أهلًا، {name}</h1>
+          <p>هذه مساحتك لإدارة حسابك والوصول إلى خدمات Nox.</p>
         </div>
-        <div className="overview-hero-index"><span>NOX</span><small>WORKSPACE<br/>2026</small></div>
+        <Link href="/settings" className="overview-primary-link">إعدادات الحساب <span aria-hidden="true">←</span></Link>
       </section>
 
-      <section className="overview-summary" aria-label="ملخص الحساب">
-        <article className="overview-summary-card">
-          <span className="overview-card-label">ACCOUNT STATUS</span>
-          <div className="overview-card-value"><i className="overview-green-dot"/> نشط</div>
-          <p>حسابك مسجل الدخول وجاهز للاستخدام.</p>
+      <section className="overview-top-grid" aria-label="ملخص الحساب">
+        <article className="overview-card overview-account-card">
+          <div className="overview-card-heading"><span>الحساب الشخصي</span><Link href="/settings">إدارة الحساب <span>←</span></Link></div>
+          <div className="overview-identity">
+            <div className="overview-avatar">{avatarUrl ? <img src={avatarUrl} alt="" referrerPolicy="no-referrer"/> : <span>{name.slice(0,1).toUpperCase()}</span>}</div>
+            <div className="overview-identity-copy"><strong>{name}</strong><span dir="ltr">{user.email ?? "—"}</span></div>
+          </div>
+          <div className="overview-account-details">
+            <div><span>حالة الحساب</span><strong><i className="overview-status-dot"/> نشط</strong></div>
+            <div><span>طريقة تسجيل الدخول</span><strong>{provider}</strong></div>
+            {joinedAt ? <div><span>تاريخ الانضمام</span><strong>{joinedAt}</strong></div> : null}
+          </div>
         </article>
-        <article className="overview-summary-card">
-          <span className="overview-card-label">AUTH PROVIDER</span>
-          <div className="overview-card-value">{provider}</div>
-          <p>مزود تسجيل الدخول المرتبط بحسابك.</p>
-        </article>
-        <article className="overview-summary-card">
-          <span className="overview-card-label">AVAILABLE SERVICES</span>
-          <div className="overview-card-value">05 <small>خدمات API</small></div>
-          <p>مسارات الخدمات المتاحة في بوابة Nox.</p>
+
+        <article className="overview-card overview-workspace-card">
+          <div className="overview-card-heading"><span>مساحة العمل</span><span className="overview-live-mark">NOX</span></div>
+          <div className="overview-workspace-body">
+            <div className="overview-workspace-symbol" aria-hidden="true"><span/><span/><span/><span/></div>
+            <strong>بوابة واحدة لخدماتك</strong>
+            <p>استكشف واجهات الخدمات المتاحة واستخدم مسارات Nox مباشرة في تطبيقاتك.</p>
+            <Link href="/api/openapi.json" className="overview-text-link">عرض مرجع API <span>↖</span></Link>
+          </div>
         </article>
       </section>
 
       <section className="overview-section">
-        <div className="overview-section-heading">
-          <div><span className="overview-kicker">GET STARTED</span><h2>ابدأ من هنا</h2></div>
-          <p>روابط أساسية للوصول إلى موارد المنصة.</p>
+        <div className="overview-section-title">
+          <div><span className="overview-eyebrow">خدمات المنصة</span><h2>خدمات Nox</h2></div>
+          <span className="overview-count">{services.length} خدمات</span>
         </div>
-        <div className="overview-shortcuts">
-          <Link href="/help/getting-started" className="overview-shortcut">
-            <span className="overview-shortcut-icon">↗</span><span><strong>البدء مع Nox</strong><small>خطوات الاتصال وإرسال أول طلب.</small></span><b>↖</b>
-          </Link>
-          <Link href="/help/api-keys" className="overview-shortcut">
-            <span className="overview-shortcut-icon">⌘</span><span><strong>مفاتيح API</strong><small>التفويض وصيغة المفاتيح وحمايتها.</small></span><b>↖</b>
-          </Link>
-          <Link href="/settings" className="overview-shortcut">
-            <span className="overview-shortcut-icon">⚙</span><span><strong>إعدادات الحساب</strong><small>عرض بيانات حسابك وتعديل اسم العرض.</small></span><b>↖</b>
-          </Link>
-        </div>
-      </section>
-
-      <section className="overview-section overview-services">
-        <div className="overview-section-heading">
-          <div><span className="overview-kicker">NOX API GATEWAY</span><h2>خدمات Nox</h2></div>
-          <Link href="/api/openapi.json" className="overview-reference-link">مرجع API <span>↖</span></Link>
-        </div>
-        <div className="overview-service-list">
-          {services.map((service, index) => <article className="overview-service-row" key={service.endpoint}>
-            <span className="overview-service-index">{String(index + 1).padStart(2, "0")}</span>
-            <span className="overview-service-icon">{service.icon}</span>
-            <div className="overview-service-copy"><div><strong>{service.name}</strong><small>{service.category}</small></div><p>{service.description}</p></div>
-            <code dir="ltr">{service.endpoint}</code>
-            <Link href="/api/openapi.json" aria-label={`تفاصيل ${service.name}`} className="overview-service-open">↖</Link>
+        <div className="overview-services-grid">
+          {services.map(service => <article className="overview-service-card" key={service.endpoint}>
+            <div className="overview-service-top"><span className="overview-service-icon">{service.icon}</span><span className="overview-service-type">{service.type}</span></div>
+            <h3>{service.name}</h3>
+            <p>{service.description}</p>
+            <div className="overview-endpoint"><code dir="ltr">{service.endpoint}</code><Link href="/api/openapi.json" aria-label={`مرجع ${service.name}`}>↖</Link></div>
           </article>)}
         </div>
       </section>
 
-      <aside className="overview-note"><span>i</span><p>لن نعرض أرقام استهلاك أو إحصاءات غير متصلة بمصدر بيانات فعلي. ستظهر بيانات الاستخدام عند اكتمال ربط واجهتها.</p></aside>
       <footer className="overview-footer"><span>© 2026 Bmg, Inc.</span><span>NEXUS OF XPERIENCE</span></footer>
     </div>
   </main>;
