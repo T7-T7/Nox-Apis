@@ -92,7 +92,7 @@ export default async function DashboardOverviewPage() {
             <div className="overview-service-top"><span className="overview-service-icon">{service.icon}</span><span className="overview-service-type">{service.type}</span></div>
             <h3>{service.name}</h3>
             <p>{service.description}</p>
-            <div className="overview-endpoint"><code dir="ltr">{service.endpoint}</code><Link href="/api/openapi.json" aria-label={`مرجع ${service.name}`}></Link></div>
+            <div className="overview-endpoint"><code dir="ltr">{service.endpoint}</code><Link href="/api/openapi.json" aria-label={`مرجع ${service.name}`}>API</Link></div>
           </article>)}
         </div>
       </section>
