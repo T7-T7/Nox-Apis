@@ -18,14 +18,13 @@ const css = `
 .ns-category-icon{width:43px;height:43px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #393939;border-radius:10px;background:#141414;color:#eee}
 .ns-category-icon svg{width:19px;height:19px}
 .ns-category-copy{display:grid;gap:7px;flex:1;min-width:0}.ns-category-copy strong{font-size:13px;font-weight:650}.ns-category-copy small{color:#8d8d8d;font-size:11px;line-height:1.8}
-.ns-category-arrow{color:#888;font-size:17px}
 .ns-subpage{animation:nsSlideIn .24s cubic-bezier(.2,.7,.2,1) both}
 .ns-subpage[data-direction=back]{animation-name:nsSlideBack}
 @keyframes nsSlideIn{from{opacity:.55;transform:translateX(-26px)}to{opacity:1;transform:translateX(0)}}
 @keyframes nsSlideBack{from{opacity:.55;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
 .ns-subpage-heading{position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;margin-bottom:18px}
 .ns-subpage-heading h2{margin:0;font-size:19px;font-weight:650;text-align:center}
-.ns-back{position:absolute;right:0;top:50%;width:40px;height:40px;display:grid;place-items:center;transform:translateY(-50%);border:1px solid #383838;border-radius:50%;background:#0a0a0a;color:#eee;font-size:19px;cursor:pointer;transition:background .16s,border-color .16s}
+.ns-back{position:absolute;right:0;top:50%;width:40px;height:40px;display:grid;place-items:center;transform:translateY(-50%);border:1px solid #383838;border-radius:50%;background:#0a0a0a;color:#eee;cursor:pointer;transition:background .16s,border-color .16s}
 .ns-back:hover{border-color:#777;background:#151515}
 .ns-panel{padding:23px;border:1px solid #2b2b2b;border-radius:12px;background:#0a0a0a}
 .ns-profile-summary{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #242424}
@@ -93,12 +92,12 @@ export default function SettingsPage(){
    {section==="home"?<>
     <p className="ns-intro">إدارة بيانات حسابك وحمايته والتحكم في تفضيلات الإشعارات.</p>
     <div className="ns-categories">
-     <button className="ns-category" onClick={()=>open("profile")}><span className="ns-category-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.5"/><path d="M5 20c.8-3.5 3.1-5.2 7-5.2s6.2 1.7 7 5.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span><span className="ns-category-copy"><strong>الحساب الشخصي</strong><small>الاسم، الصورة، البريد الإلكتروني وبيانات الحساب</small></span><span className="ns-category-arrow">←</span></button>
+     <button className="ns-category" onClick={()=>open("profile")}><span className="ns-category-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.5"/><path d="M5 20c.8-3.5 3.1-5.2 7-5.2s6.2 1.7 7 5.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span><span className="ns-category-copy"><strong>الحساب الشخصي</strong><small>الاسم، الصورة، البريد الإلكتروني وبيانات الحساب</small></span></button>
      <button className="ns-category" onClick={()=>open("security")}><span className="ns-category-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="ns-category-copy"><strong>الأمان والحماية</strong><small>حالة المصادقة الثنائية والجلسة الحالية</small></span><span className="ns-category-arrow">←</span></button>
      <button className="ns-category" onClick={()=>open("notifications")}><span className="ns-category-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span className="ns-category-copy"><strong>الإشعارات</strong><small>تفضيلات تنبيهات الأمان والحساب والنظام</small></span><span className="ns-category-arrow">←</span></button>
     </div>
    </>:<section key={section} className="ns-subpage" data-direction={direction}>
-    <div className="ns-subpage-heading"><button className="ns-back" type="button" onClick={back} aria-label="العودة إلى الإعدادات">→</button><h2>{sectionTitle}</h2></div>
+    <div className="ns-subpage-heading"><button className="ns-back" type="button" onClick={back} aria-label="العودة إلى الإعدادات"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M15 5 8 12l7 7M8 12h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button><h2>{sectionTitle}</h2></div>
     <div className="ns-panel">
      {section==="profile"?<>
       <div className="ns-profile-summary"><div className="ns-avatar">{profile?.avatar?<Image src={profile.avatar} alt="" width={62} height={62} unoptimized/>:(profile?.name||profile?.email||"N").slice(0,1).toUpperCase()}</div><div className="ns-profile-copy"><strong>{profile?.name||"مستخدم Nox"}</strong><span dir="ltr">{profile?.email||"—"}</span></div></div>
