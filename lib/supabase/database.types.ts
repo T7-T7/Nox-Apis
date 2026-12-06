@@ -672,6 +672,8 @@ export type Database = {
         }
         Returns: Json
       }
+      bmg_get_onboarding_status: { Args: Record<PropertyKey, never>; Returns: Json }
+      bmg_complete_onboarding_organization: { Args: { p_kind: string; p_name: string }; Returns: string }
       bmg_create_organization: { Args: { p_kind: string; p_name: string }; Returns: string }
       bmg_archive_organization: { Args: { p_organization_id: string }; Returns: boolean }
       bmg_delete_organization: { Args: { p_organization_id: string }; Returns: boolean }
