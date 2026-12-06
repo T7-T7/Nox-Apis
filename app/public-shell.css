@@ -8,7 +8,25 @@
 .mobile-menu { display: none; position: relative; }
 .mobile-menu summary { width: 38px; height: 38px; display: grid; align-content: center; justify-items: center; gap: 5px; border: 1px solid var(--border); border-radius: 7px; cursor: pointer; list-style: none; }
 .mobile-menu summary::-webkit-details-marker { display: none; }
-.mobile-menu summary span { width: 15px; height: 1.5px; background: var(--text); }
+.mobile-menu summary span {
+  width: 15px;
+  height: 1.5px;
+  background: var(--text);
+  transform-origin: center;
+  transition:
+    transform 260ms cubic-bezier(.2,.8,.2,1),
+    opacity 160ms ease;
+}
+.mobile-menu[open] summary span:first-child {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.mobile-menu[open] summary span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(.35);
+}
+.mobile-menu[open] summary span:last-child {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
 /* Floating mobile navigation panel; the original summary trigger remains unchanged. */
 .mobile-menu-panel {
   position: fixed;
@@ -150,7 +168,7 @@
   .login-content { margin: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mobile-menu-panel a,.sidebar-link,.login-provider { transition: none; }
+  .mobile-menu summary span,.mobile-menu-panel a,.sidebar-link,.login-provider { transition: none; }
 }
 
 /* Requested public navigation and brand refinements */
