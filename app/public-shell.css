@@ -212,3 +212,30 @@
   .login-emblem { width: 68px; height: 68px; margin: 0 auto 22px; }
   .login-emblem img { width: 68px; height: 68px; }
 }
+
+
+/* Login brand lockup: NOX aligned over the final letters of the full name. */
+.login-top .brand-word {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  direction: ltr;
+  text-align: right;
+}
+.login-top .brand-word strong { order: 1; }
+.login-top .brand-word small { order: 2; }
+
+/* Slightly enlarge the centered login emblem. */
+.login-emblem {
+  width: 76px;
+  height: 76px;
+}
+.login-emblem img {
+  width: 76px;
+  height: 76px;
+}
+@media (max-width: 850px) {
+  .login-emblem { width: 76px; height: 76px; }
+  .login-emblem img { width: 76px; height: 76px; }
+}
