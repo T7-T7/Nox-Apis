@@ -239,3 +239,37 @@
   .login-emblem { width: 76px; height: 76px; }
   .login-emblem img { width: 76px; height: 76px; }
 }
+
+
+/* Shared brand lockup: NOX above the aligned end of the full name, mark on the right. */
+.brand {
+  direction: ltr;
+  align-items: center;
+  gap: 10px;
+}
+.brand .brand-word {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  direction: ltr;
+  text-align: right;
+  line-height: 1.15;
+}
+.brand .brand-word strong { order: 1; }
+.brand .brand-word small { order: 2; }
+
+/* Login-page centered mark: modestly larger than the previous 68–76px size. */
+.login-emblem {
+  width: 88px;
+  height: 88px;
+}
+.login-emblem img {
+  width: 88px;
+  height: 88px;
+}
+@media (max-width: 850px) {
+  .login-emblem { width: 88px; height: 88px; }
+  .login-emblem img { width: 88px; height: 88px; }
+}
