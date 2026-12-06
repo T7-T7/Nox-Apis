@@ -8,6 +8,7 @@ type Props = { title?: string; name: string; email: string; avatarUrl?: string |
 const links = [
   ["/dashboard", "نظرة عامة", "WORKSPACE"],
   ["/keys", "مفاتيح API", "DEVELOPMENT"],
+  ["/organizations", "المؤسسات", "WORKSPACE"],
   ["/settings", "الإعدادات", "ACCOUNT"],
   ["/", "الصفحة الرئيسية", "NOX"],
 ] as const;
