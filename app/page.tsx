@@ -39,7 +39,7 @@ function Header() {
       <Link className="header-login" href="/login">تسجيل الدخول</Link>
       <Link className="header-cta" href="/api/openapi.json">مرجع API</Link>
       <details className="mobile-menu"><summary aria-label="فتح قائمة التنقل"><span></span><span></span><span></span></summary>
-        <nav className="mobile-menu-panel" aria-label="قائمة الهاتف"><Link href="/docs.md">التوثيق</Link><Link href="/api/openapi.json">مرجع API</Link><Link href="/login">تسجيل الدخول</Link></nav>
+        <nav className="mobile-menu-panel" aria-label="قائمة الهاتف"><Link href="/docs.md">التوثيق</Link><Link href="/api/openapi.json">مرجع API</Link><Link href="/help/getting-started">مركز المساعدة</Link><Link href="/login">تسجيل الدخول</Link></nav>
       </details>
     </div>
   </div></header>;
@@ -48,7 +48,7 @@ function Footer() {
   return <footer className="site-footer">
     <div className="footer-main">
       <div className="footer-about"><Brand footer /><p>طبقة API موحّدة تساعد المطورين على ربط الخدمات وإدارة الوصول من مكان واحد.</p></div>
-      <div className="footer-column"><strong>الموارد</strong><Link href="/docs.md">التوثيق</Link><Link href="/api/openapi.json">مرجع API</Link><Link href="/login">تسجيل الدخول</Link></div>
+      <div className="footer-column"><strong>الموارد</strong><Link href="/docs.md">التوثيق</Link><Link href="/api/openapi.json">مرجع API</Link><Link href="/help/getting-started">مركز المساعدة</Link><Link href="/login">تسجيل الدخول</Link></div>
       <div className="footer-column"><strong>تواصل</strong><a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">مجتمع الدعم</a></div>
     </div>
     <div className="footer-bottom"><span>© 2026 Bmg, Inc.</span></div>
