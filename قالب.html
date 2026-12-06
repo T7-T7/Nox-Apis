@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+
+  <title>NoX | NEXUS OF XPERIENCE</title>
+
+  <style>
+    /* Reset */
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    body {
+      background-color: #0d0d0d;
+      color: #e6edf3;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+      direction: rtl;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table {
+      border-spacing: 0;
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    a[x-apple-data-detectors],
+    .code a,
+    u + #body a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
+
+    img {
+      border: 0;
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrapper {
+      width: 100%;
+      background-color: #0d0d0d;
+      padding: 40px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      background-color: #111111;
+      border: 1px solid #303030;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 42px 32px 28px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 24px;
+      background: none;
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    .title {
+      margin: 0;
+      color: #f0f0f0;
+      font-size: 32px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .username {
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 0 32px 40px;
+    }
+
+    .card {
+      background-color: #111111;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 32px;
+    }
+
+    .intro {
+      margin: 0 0 20px;
+      color: #e6edf3;
+      font-size: 18px;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .code-label {
+      margin: 0 0 16px;
+      color: #b8b8b8;
+      font-size: 17px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .code {
+      direction: ltr;
+      unicode-bidi: plaintext;
+      margin: 0 0 28px;
+      color: #f5f5f5;
+      font-size: 38px;
+      line-height: 1.3;
+      font-weight: 500;
+      letter-spacing: 10px;
+      text-align: center;
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        Menlo,
+        monospace;
+    }
+
+    .notice {
+      margin: 0 0 24px;
+      color: #d8d8d8;
+      font-size: 17px;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .warning {
+      margin: 0 0 24px;
+      color: #f0f0f0;
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .thanks {
+      margin: 0;
+      color: #d8d8d8;
+      font-size: 17px;
+      line-height: 1.8;
+      text-align: right;
+    }
+
+    .footer {
+      padding: 0 32px 42px;
+      text-align: center;
+    }
+
+    .footer-text {
+      margin: 0;
+      color: #858585;
+      font-size: 15px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .footer-brand {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid #303030;
+      color: #777777;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .footer-brand strong {
+      color: #aeb6bf;
+      font-weight: 500;
+    }
+
+    @media screen and (max-width: 600px) {
+      .wrapper {
+        padding: 18px 10px;
+      }
+
+      .container {
+        border-radius: 8px;
+        width: 100% !important;
+      }
+
+      .header {
+        padding: 32px 22px 22px;
+      }
+
+      .content {
+        padding: 0 18px 28px;
+      }
+
+      .card {
+        padding: 24px 20px;
+      }
+
+      .footer {
+        padding: 0 20px 32px;
+      }
+
+      .title {
+        font-size: 27px;
+      }
+
+      .intro,
+      .notice,
+      .warning,
+      .thanks {
+        font-size: 16px;
+      }
+
+      .code {
+        font-size: 30px;
+        letter-spacing: 7px;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .code {
+        font-size: 26px;
+        letter-spacing: 5px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body id="body" style="margin:0; padding:0; background-color:#0d0d0d; color:#e6edf3; direction:rtl; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;">
+
+  <!-- Preheader (inbox preview text) -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#0d0d0d; opacity:0;">
+    رمز التحقق الخاص بك: {{CODE}} - صالح لمدة 10 دقيقة.
+    &#8203;&zwnj;&#8203;&zwnj;&#8203;&zwnj;&#8203;&zwnj;&#8203;&zwnj;&#8203;&zwnj;&#8203;&zwnj;
+  </div>
+
+  <table
+    role="presentation"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    border="0"
+    class="wrapper"
+    bgcolor="#0d0d0d"
+    style="background-color:#0d0d0d; padding:40px 16px;"
+  >
+    <tr>
+      <td align="center">
+
+        <table
+          role="presentation"
+          width="100%"
+          cellpadding="0"
+          cellspacing="0"
+          border="0"
+          class="container"
+          bgcolor="#111111"
+          style="max-width:620px; background-color:#111111; border:1px solid #303030; border-radius:12px; overflow:hidden;"
+        >
+
+          <!-- Header -->
+          <tr>
+            <td class="header">
+
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 24px;">
+                <tr>
+                  <td class="logo" align="center" valign="middle" width="100" height="100"
+                      style="width:100px; height:100px; margin:0; padding:0; background:none; border:0; text-align:center; line-height:0; font-size:0;">
+                    <img src="https://i.ibb.co/fBcTVLd/IMG-20261206-WA0155.jpg" alt="NoX" width="100" height="100"
+                         style="display:block; width:100px; height:100px; margin:0; padding:0; background:none; border:0; border-radius:0; outline:none; text-decoration:none;">
+                  </td>
+                </tr>
+              </table>
+
+              <h1 class="title">
+                يرجى تأكيد هويتك،
+                <span class="username">{{USERNAME}}</span>
+              </h1>
+
+            </td>
+          </tr>
+
+          <!-- Content -->
+          <tr>
+            <td class="content">
+
+              <div class="card">
+
+                <p class="intro">
+                  إليك رمز التحقق الخاص بحسابك:
+                </p>
+
+                <p class="code-label">
+                  رمز المصادقة:
+                </p>
+
+                <div class="code">
+                  {{CODE}}
+                </div>
+
+                <p class="notice">
+                  هذا الرمز صالح لمدة
+                  <strong>10 دقيقة</strong>
+                  ويمكن استخدامه
+                  <strong>مرة واحدة فقط.</strong>
+                </p>
+
+                <p class="warning">
+                  يرجى عدم مشاركة هذا الرمز مع أي شخص.
+                  لن نطلب منك هذا الرمز عبر الهاتف أو البريد الإلكتروني.
+                </p>
+
+                <p class="thanks">
+                  شكرًا لك،
+                  <br>
+                  فريق دعم <strong>Nox</strong>
+                </p>
+
+              </div>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer" dir="ltr" style="direction:ltr;">
+
+              <p class="footer-text">
+                أنت تتلقى هذا البريد الإلكتروني لأن رمز تحقق
+                قد تم طلبه لإنشاء حسابك.
+                <br>
+                إذا لم تكن أنت من طلب ذلك، فيرجى تجاهل هذه الرسالة.
+              </p>
+
+              <div class="footer-brand">
+                <strong>© 2026 Bmg, Inc.</strong>
+              </div>
+
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
