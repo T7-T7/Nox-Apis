@@ -11,8 +11,8 @@
   --faint: #666666;
   --blue: #0070f3;
   --green: #3ecf6f;
-  --font-ar: "Tahoma", "Arial", sans-serif;
-  --font-en: "Arial", sans-serif;
+  --font-ar: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+  --font-en: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
   --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
 }
 * { box-sizing: border-box; }
