@@ -53,6 +53,10 @@ export async function proxy(request: NextRequest) {
     if (error && protectedRoute) {
       return copyCookies(response, NextResponse.redirect(new URL("/onboarding?error=status", request.url)));
     }
+    if (error && onboardingRoute) {
+      response.headers.set("Cache-Control", "private, no-store, max-age=0");
+      return response;
+    }
     response.headers.set("Cache-Control", "private, no-store, max-age=0");
   }
 
