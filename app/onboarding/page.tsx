@@ -47,7 +47,7 @@ export default function OnboardingPage() {
     setStatus(next);
     if(next.mfa_verified){await fetch("/api/onboarding/mfa/confirm",{method:"POST"});}
     const {data:factors}=await supabase.auth.mfa.listFactors();
-    const unverified=factors?.totp?.find(f=>f.status==="unverified");
+    const unverified=factors?.totp?.find(f=>String(f.status)==="unverified");
     setHasUnverified(Boolean(unverified));
     setFactorId(unverified?.id || "");
     setLoading(false);
