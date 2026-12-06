@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claude is providing incorrect or misleading responses. What’s going on? | Claude Help Center</title>
+  <meta name="description" content="Learn why Claude can occasionally produce incorrect or misleading responses (hallucinations) and best practices for verifying information.">
+  <link rel="icon" href="https://support.claude.com/assets/favicon">
+
+  <style>
+    /* ==========================================================================
+       1. المتغيرات اللونية والخطوط (Theme Tokens & Typography)
+       ========================================================================== */
+    :root {
+      --body-bg: rgb(250, 249, 245);
+      --body-border: rgb(233, 229, 211);
+      --body-primary-color: #1a1a1a;
+      --body-secondary-color: #595959;
+      --body-reaction-bg: rgb(241, 239, 228);
+      --body-reaction-text-color: rgb(89, 89, 89);
+      --body-toc-active-border: #737373;
+      --body-toc-inactive-border: #e6e4dc;
+      --body-toc-inactive-color: #595959;
+      --footer-bg: rgb(20, 20, 19);
+      --footer-border: rgb(46, 46, 44);
+      --footer-color: hsl(50, 17%, 93%);
+      --header-bg: rgba(250, 249, 245, 0.94);
+      --card-bg: rgb(252, 251, 248);
+      --card-border-color: rgba(26, 26, 26, 0.15);
+      --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --accent-terracotta: #CC785C;
+      --primary-color: hsl(60, 3%, 8%);
+      --primary-color-alpha-10: hsla(60, 3%, 8%, 0.08);
+      --font-serif: 'AnthropicSerif-Regular-Web', Georgia, 'Times New Roman', serif;
+      --font-sans: 'AnthropicSans-Regular-Web', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --header-height: 64px;
+    }
+
+    @font-face {
+      font-family: 'AnthropicSerif-Regular-Web';
+      font-display: swap;
+      font-weight: 400;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943402');
+    }
+    @font-face {
+      font-family: 'AnthropicSerif-Regular-Web';
+      font-display: swap;
+      font-weight: 500;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943401');
+    }
+    @font-face {
+      font-family: 'AnthropicSerif-Regular-Web';
+      font-display: swap;
+      font-weight: 600;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943403');
+    }
+    @font-face {
+      font-family: 'AnthropicSans-Regular-Web';
+      font-display: swap;
+      font-weight: 400;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943399');
+    }
+    @font-face {
+      font-family: 'AnthropicSans-Regular-Web';
+      font-display: swap;
+      font-weight: 500;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943398');
+    }
+    @font-face {
+      font-family: 'AnthropicSans-Regular-Web';
+      font-display: swap;
+      font-weight: 600;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943400');
+    }
+    @font-face {
+      font-family: 'AnthropicSans-Regular-Web';
+      font-display: swap;
+      font-weight: 700;
+      font-style: normal;
+      src: url('https://support.claude.com/assets/font/943396');
+    }
+
+    /* ==========================================================================
+       2. التنسيقات العامة ومنع التسرب الأفقي (Base & Overflow Guard)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--body-bg);
+      color: var(--body-primary-color);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 16px;
+      z-index: 120;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* ==========================================================================
+       3. الشريط العلوي المتجاوب (Responsive Top Bar)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--body-border);
+      height: var(--header-height);
+      width: 100%;
+    }
+
+    .top-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--body-secondary-color);
+    }
+
+    .header-nav a {
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--body-primary-color);
+    }
+
+    .locale-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--body-primary-color);
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .locale-wrapper:hover {
+      background-color: var(--primary-color-alpha-10);
+    }
+
+    .locale-select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .search-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border-color);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--body-secondary-color);
+      min-width: 185px;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--body-primary-color);
+    }
+
+    .search-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-badge {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--body-reaction-bg);
+      color: var(--body-secondary-color);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--body-border);
+      white-space: nowrap;
+    }
+
+    .mobile-controls {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mobile-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      color: var(--body-primary-color);
+    }
+
+    .mobile-icon-btn:hover,
+    .mobile-icon-btn[aria-expanded="true"] {
+      background-color: var(--primary-color-alpha-10);
+    }
+
+    /* ==========================================================================
+       4. تخطيط الشبكة الرئيسي (Responsive Grid Layout)
+       ========================================================================== */
+    .docs-shell {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr) 220px;
+      gap: 48px;
+      padding: 32px 24px 96px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       5. القائمة الجانبية (Sidebar Navigation)
+       ========================================================================== */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      max-height: calc(100vh - var(--header-height) - 48px);
+      overflow-y: auto;
+      padding-right: 16px;
+      border-right: 1px solid var(--body-border);
+      font-size: 14px;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 10px;
+    }
+
+    .nav-collection {
+      margin-bottom: 4px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 8px;
+      padding: 6px 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-row:hover {
+      background-color: var(--primary-color-alpha-10);
+    }
+
+    .nav-collection-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      color: var(--body-primary-color);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-collection-link span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-chevron-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      color: var(--body-secondary-color);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.15s ease;
+    }
+
+    .nav-chevron-btn:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+      color: var(--body-primary-color);
+    }
+
+    .nav-collection[data-open="true"] > .nav-row .nav-chevron-btn,
+    .nav-subcollection[data-open="true"] > .nav-row .nav-chevron-btn {
+      transform: rotate(90deg);
+    }
+
+    .nav-children {
+      display: none;
+      padding-left: 18px;
+      margin-top: 2px;
+    }
+
+    .nav-collection[data-open="true"] > .nav-children,
+    .nav-subcollection[data-open="true"] > .nav-children {
+      display: block;
+    }
+
+    .nav-sub-link {
+      font-size: 13.5px;
+      color: var(--body-secondary-color);
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .nav-sub-link:hover {
+      color: var(--body-primary-color);
+    }
+
+    .nav-sub-link.active-parent {
+      color: var(--body-primary-color);
+      font-weight: 500;
+    }
+
+    .nav-articles-group {
+      border-left: 1px solid var(--body-border);
+      padding-left: 10px;
+      margin: 4px 0 8px 6px;
+    }
+
+    .nav-article-link {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--body-secondary-color);
+      margin-bottom: 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-article-link:hover {
+      background-color: var(--primary-color-alpha-10);
+      color: var(--body-primary-color);
+    }
+
+    .nav-article-link[aria-current="page"] {
+      background-color: var(--body-reaction-bg);
+      color: var(--body-primary-color);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. محتوى المقال الرئيسي (Main Article Content)
+       ========================================================================== */
+    .article-main {
+      max-width: 740px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--body-secondary-color);
+      margin-bottom: 22px;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--body-primary-color);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-sep {
+      opacity: 0.5;
+      display: inline-flex;
+    }
+
+    .breadcrumb-current {
+      color: var(--body-primary-color);
+      font-weight: 500;
+    }
+
+    .article-header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--body-border);
+    }
+
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 600;
+      line-height: 1.24;
+      color: var(--body-primary-color);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .article-updated {
+      font-size: 14px;
+      color: var(--body-secondary-color);
+    }
+
+    .action-group {
+      position: relative;
+      display: inline-flex;
+      border: 1px solid var(--card-border-color);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      box-shadow: var(--card-shadow);
+    }
+
+    .action-main-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--body-primary-color);
+      border-radius: 8px 0 0 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-main-btn:hover {
+      background-color: var(--body-reaction-bg);
+    }
+
+    .action-caret-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 9px;
+      border-left: 1px solid var(--card-border-color);
+      border-radius: 0 8px 8px 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .action-caret-btn:hover {
+      background-color: var(--body-reaction-bg);
+    }
+
+    .action-dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 215px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border-color);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      padding: 6px;
+      z-index: 35;
+      display: none;
+    }
+
+    .action-dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 6px;
+      text-align: left;
+      color: var(--body-primary-color);
+      transition: background-color 0.15s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--body-reaction-bg);
+    }
+
+    .article-body {
+      font-size: clamp(15.5px, 1.25vw, 16.5px);
+      line-height: 1.78;
+      color: var(--body-primary-color);
+    }
+
+    .article-body p {
+      margin-bottom: 22px;
+    }
+
+    .article-body a {
+      color: var(--body-primary-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .article-body a:hover {
+      color: var(--accent-terracotta);
+    }
+
+    .article-section-anchor {
+      scroll-margin-top: calc(var(--header-height) + 24px);
+    }
+
+    /* صندوق التقييم */
+    .reactions-card {
+      margin-top: 48px;
+      padding: 28px 20px;
+      background-color: var(--body-reaction-bg);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .reactions-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--body-reaction-text-color);
+      margin-bottom: 16px;
+    }
+
+    .reactions-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .reaction-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--body-secondary-color);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reaction-btn:hover,
+    .reaction-btn.selected {
+      transform: scale(1.1);
+      border-color: var(--body-primary-color);
+      color: var(--body-primary-color);
+      background-color: #ffffff;
+    }
+
+    .reaction-status {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent-terracotta);
+      display: none;
+    }
+
+    /* المقالات ذات الصلة */
+    .related-articles {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--body-border);
+    }
+
+    .related-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.2vw, 24px);
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--body-primary-color);
+    }
+
+    .related-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .related-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border-color);
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .related-card:hover {
+      border-color: var(--body-primary-color);
+      transform: translateY(-1px);
+    }
+
+    .related-card-title {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--body-primary-color);
+    }
+
+    .related-card-icon {
+      flex-shrink: 0;
+      color: var(--body-secondary-color);
+    }
+
+    /* ==========================================================================
+       7. جدول المحتويات الأيمن (Right Table of Contents)
+       ========================================================================== */
+    .toc-aside {
+      position: sticky;
+      top: calc(var(--header-height) + 24px);
+      align-self: start;
+      font-size: 13px;
+    }
+
+    .toc-label {
+      font-weight: 600;
+      color: var(--body-primary-color);
+      margin-bottom: 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toc-list {
+      border-left: 2px solid var(--body-toc-inactive-border);
+    }
+
+    .toc-link {
+      display: block;
+      padding: 6px 0 6px 14px;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
+      color: var(--body-toc-inactive-color);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-link:hover,
+    .toc-link.active {
+      color: var(--body-primary-color);
+      border-left-color: var(--body-toc-active-border);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       8. التذييل المتجاوب (Responsive Footer)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-color);
+      border-top: 1px solid var(--footer-border);
+      padding: 64px 24px;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 48px;
+    }
+
+    .footer-logo img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-nav-groups {
+      display: flex;
+      gap: 72px;
+      flex-wrap: wrap;
+    }
+
+    .footer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      color: rgba(240, 239, 234, 0.78);
+    }
+
+    .footer-list a {
+      transition: color 0.15s ease;
+    }
+
+    .footer-list a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       9. النوافذ المنبثقة (Search & Markdown Modals)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 20, 19, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8vh 16px 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .search-dialog,
+    .markdown-dialog {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border-color);
+      border-radius: 14px;
+      width: 100%;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+    }
+
+    .search-dialog {
+      max-width: 600px;
+    }
+
+    .markdown-dialog {
+      max-width: 700px;
+    }
+
+    .search-header,
+    .markdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--body-border);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--body-primary-color);
+      outline: none;
+    }
+
+    .search-results {
+      max-height: 60dvh;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .search-empty {
+      padding: 32px 16px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--body-secondary-color);
+    }
+
+    .search-result-item {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .search-result-item:hover {
+      background-color: var(--body-reaction-bg);
+    }
+
+    .search-result-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--body-primary-color);
+    }
+
+    .search-result-cat {
+      font-size: 12px;
+      color: var(--body-secondary-color);
+      margin-top: 2px;
+    }
+
+    .markdown-pre {
+      padding: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 65dvh;
+      overflow-y: auto;
+      background-color: #f6f4ec;
+      color: var(--body-primary-color);
+    }
+
+    /* ==========================================================================
+       10. نقاط التجاوب الشاملة (Comprehensive Breakpoints)
+       ========================================================================== */
+
+    /* الأجهزة اللوحية الكبيرة والشاشات المتوسطة (أقل من 1240px) */
+    @media (max-width: 1239px) {
+      .docs-shell {
+        grid-template-columns: 265px minmax(0, 1fr);
+        gap: 36px;
+      }
+
+      .toc-aside {
+        display: none;
+      }
+    }
+
+    /* الأجهزة اللوحية الصغيرة والهواتف الأفقية (أقل من 900px) */
+    @media (max-width: 899px) {
+      .top-bar-inner {
+        padding: 0 16px;
+      }
+
+      .header-nav,
+      .search-trigger {
+        display: none;
+      }
+
+      .mobile-controls {
+        display: flex;
+      }
+
+      .docs-shell {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 16px 72px;
+      }
+
+      /* قائمة جانبية منسدلة ومتجاوبة على الهاتف */
+      .sidebar {
+        display: none;
+        position: static;
+        max-height: 70dvh;
+        overflow-y: auto;
+        border-right: none;
+        border: 1px solid var(--body-border);
+        background-color: var(--card-bg);
+        border-radius: 12px;
+        padding: 14px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .sidebar.mobile-visible {
+        display: block;
+      }
+
+      .article-header {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+      }
+
+      .related-card {
+        padding: 14px 16px;
+      }
+
+      .site-footer {
+        padding: 44px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .footer-nav-groups {
+        gap: 36px;
+      }
+    }
+
+    /* الهواتف الصغيرة جداً (أقل من 440px) */
+    @media (max-width: 439px) {
+      .top-bar-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .brand-logo {
+        height: 22px;
+      }
+
+      .locale-wrapper {
+        padding: 5px 7px;
+        font-size: 13px;
+      }
+
+      #locale-display {
+        max-width: 72px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .article-meta-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .action-group {
+        width: 100%;
+      }
+
+      .action-main-btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .footer-nav-groups {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#docs-main" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       الشريط العلوي (Top Bar)
+       ======================================================================== -->
+  <header class="top-bar" role="banner">
+    <div class="top-bar-inner">
+      <a href="https://support.claude.com/en/" class="brand-link" aria-label="Claude Help Center home">
+        <img class="brand-logo" src="https://downloads.intercomcdn.com/i/o/lupk8zyo/943325/c8d14176c0425c5008e74ab6f0ec/e857ae2291773374591d56c72f73f35e.png" alt="Claude Help Center">
+      </a>
+
+      <div class="top-bar-right">
+        <nav class="header-nav" aria-label="Help center links">
+          <a href="https://docs.claude.com/en/docs/intro" target="_blank" rel="noopener noreferrer">API docs</a>
+          <a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener noreferrer">Release notes</a>
+          <a href="https://support.claude.com/en/articles/9015913-how-to-get-support" target="_blank" rel="noopener noreferrer">How to get support</a>
+        </nav>
+
+        <!-- مبدل اللغة -->
+        <div class="locale-wrapper">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 15C9.39949 15 10.534 11.866 10.534 8C10.534 4.13401 9.39949 1 8 1C6.60051 1 5.466 4.13401 5.466 8C5.466 11.866 6.60051 15 8 15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.448 5.75989H14.524" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M1.448 10.2402H14.524" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="locale-display">English</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5 6.5L8.00093 9.5L11 6.50187" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <select id="language-selector" class="locale-select" aria-label="Change language">
+            <option value="English" data-url="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on">English</option>
+            <option value="Français" data-url="https://support.claude.com/fr/articles/8525154-claude-fournit-des-reponses-incorrectes-ou-trompeuses-que-se-passe-t-il">Français</option>
+            <option value="Deutsch" data-url="https://support.claude.com/de/articles/8525154-claude-liefert-falsche-oder-irrefuhrende-antworten-was-ist-los">Deutsch</option>
+            <option value="Bahasa Indonesia" data-url="https://support.claude.com/id/articles/8525154-claude-memberikan-respons-yang-tidak-akurat-atau-menyesatkan-apa-yang-terjadi">Bahasa Indonesia</option>
+            <option value="Italiano" data-url="https://support.claude.com/it/articles/8525154-claude-sta-fornendo-risposte-errate-o-fuorvianti-cosa-sta-succedendo">Italiano</option>
+            <option value="日本語" data-url="https://support.claude.com/ja/articles/8525154-claudeが不正確または誤解を招く回答を提供しています-どうなっているのでしょうか">日本語</option>
+            <option value="한국어" data-url="https://support.claude.com/ko/articles/8525154-claude가-부정확하거나-오도하는-응답을-제공하고-있습니다-무슨-일이-일어나고-있나요">한국어</option>
+            <option value="Português" data-url="https://support.claude.com/pt/articles/8525154-claude-esta-fornecendo-respostas-incorretas-ou-enganosas-o-que-esta-acontecendo">Português</option>
+            <option value="Pусский" data-url="https://support.claude.com/ru/articles/8525154-claude-предоставляет-неправильные-или-вводящие-в-заблуждение-ответы-в-чём-дело">Pусский</option>
+            <option value="简体中文" data-url="https://support.claude.com/zh-CN/articles/8525154-claude-提供了不正确或误导性的回应-发生了什么">简体中文</option>
+            <option value="Español" data-url="https://support.claude.com/es/articles/8525154-claude-esta-proporcionando-respuestas-incorrectas-o-enganosas-que-esta-pasando">Español</option>
+            <option value="繁體中文" data-url="https://support.claude.com/zh-TW/articles/8525154-claude-提供了不正確或誤導性的回應-發生了什麼事">繁體中文</option>
+          </select>
+        </div>
+
+        <!-- زر البحث (سطح المكتب) -->
+        <button type="button" class="search-trigger" id="desktop-search-btn" aria-label="Search docs (Ctrl K)">
+          <span class="search-trigger-left">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M10 6.5C10 8.433 8.433 10 6.5 10C4.567 10 3 8.433 3 6.5C3 4.567 4.567 3 6.5 3C8.433 3 10 4.567 10 6.5ZM9.30884 10.0159C8.53901 10.6318 7.56251 11 6.5 11C4.01472 11 2 8.98528 2 6.5C2 4.01472 4.01472 2 6.5 2C8.98528 2 11 4.01472 11 6.5C11 7.56251 10.6318 8.53901 10.0159 9.30884L12.8536 12.1464C13.0488 12.3417 13.0488 12.6583 12.8536 12.8536C12.6583 13.0488 12.3417 13.0488 12.1464 12.8536L9.30884 10.0159Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+            </svg>
+            <span>Search</span>
+          </span>
+          <kbd class="kbd-badge">Ctrl K</kbd>
+        </button>
+
+        <!-- أزرار الشاشات الصغيرة -->
+        <div class="mobile-controls">
+          <button type="button" class="mobile-icon-btn" id="mobile-search-btn" aria-label="Search">
+            <svg width="17" height="17" viewBox="0 0 15 15" fill="none">
+              <path d="M10 6.5C10 8.433 8.433 10 6.5 10C4.567 10 3 8.433 3 6.5C3 4.567 4.567 3 6.5 3C8.433 3 10 4.567 10 6.5ZM9.30884 10.0159C8.53901 10.6318 7.56251 11 6.5 11C4.01472 11 2 8.98528 2 6.5C2 4.01472 4.01472 2 6.5 2C8.98528 2 11 4.01472 11 6.5C11 7.56251 10.6318 8.53901 10.0159 9.30884L12.8536 12.1464C13.0488 12.3417 13.0488 12.6583 12.8536 12.8536C12.6583 13.0488 12.3417 13.0488 12.1464 12.8536L9.30884 10.0159Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+            </svg>
+          </button>
+          <button type="button" class="mobile-icon-btn" id="mobile-nav-btn" aria-label="Toggle docs navigation" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 15 15" fill="none">
+              <path d="M1.5 3C1.22386 3 1 3.22386 1 3.5C1 3.77614 1.22386 4 1.5 4H13.5C13.7761 4 14 3.77614 14 3.5C14 3.22386 13.7761 3 13.5 3H1.5ZM1 7.5C1 7.22386 1.22386 7 1.5 7H13.5C13.7761 7 14 7.22386 14 7.5C14 7.77614 13.7761 8 13.5 8H1.5C1.22386 8 1 7.77614 1 7.5ZM1 11.5C1 11.2239 1.22386 11 1.5 11H13.5C13.7761 11 14 11.2239 14 11.5C14 11.7761 13.7761 12 13.5 12H1.5C1.22386 12 1 11.7761 1 11.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       الهيكل الرئيسي (Docs Shell)
+       ======================================================================== -->
+  <div class="docs-shell">
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="docs-sidebar" aria-label="Docs navigation">
+      <ul id="sidebar-tree"></ul>
+    </aside>
+
+    <!-- المحتوى الرئيسي للمقال -->
+    <main id="docs-main" class="article-main">
+      
+      <!-- مسار التنقل (Breadcrumbs) -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="https://support.claude.com/en/">All Collections</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://support.claude.com/en/collections/4078531-claude">Claude</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <a href="https://support.claude.com/en/collections/18032037-troubleshooting">Troubleshooting</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">Claude is providing incorrect or misleading responses. What’s going on?</span>
+      </nav>
+
+      <!-- رأس المقال -->
+      <header class="article-header">
+        <h1 class="article-title">Claude is providing incorrect or misleading responses. What’s going on?</h1>
+        
+        <div class="article-meta-bar">
+          <div class="article-updated">
+            <time datetime="2026-11-30T22:36:07Z" title="December 1, 2026">Updated this week</time>
+          </div>
+
+          <!-- شريط إجراءات المقال -->
+          <div class="action-group" role="group" aria-label="Article actions">
+            <button type="button" class="action-main-btn" id="copy-llm-btn">
+              <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/>
+              </svg>
+              <span id="copy-llm-label">Copy for LLM</span>
+            </button>
+            <button type="button" class="action-caret-btn" id="more-actions-btn" aria-label="More article actions" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+            </button>
+
+            <div class="action-dropdown-menu" id="actions-dropdown">
+              <button type="button" class="dropdown-item" id="view-markdown-btn">
+                <span>View as markdown</span>
+                <span>↗</span>
+              </button>
+              <a class="dropdown-item" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fsupport.claude.com%2Fen%2Farticles%2F8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on%20and%20help%20me%20with%20questions%20about%20it." target="_blank" rel="noopener noreferrer">
+                <span>Open in Claude</span>
+                <span>↗</span>
+              </a>
+              <a class="dropdown-item" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fsupport.claude.com%2Fen%2Farticles%2F8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on%20and%20help%20me%20with%20questions%20about%20it." target="_blank" rel="noopener noreferrer">
+                <span>Open in ChatGPT</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- نص المقال -->
+      <article class="article-body" id="article-body-content">
+        <p id="sec-overview" class="article-section-anchor">In an attempt to be a helpful assistant, Claude can occasionally produce responses that are incorrect or misleading.</p>
+
+        <p id="sec-hallucinations" class="article-section-anchor">This is known as "hallucinating" information, and it’s a byproduct of some of the current limitations of frontier Generative AI models, like Claude. For example, in some subject areas, Claude might not have been trained on the most-up-to-date information and may get confused when prompted about current events. Another example is that Claude can display quotes that may look authoritative or sound convincing, but are not grounded in fact. In other words, Claude can write things that might look correct but are very mistaken.</p>
+
+        <p id="sec-verification" class="article-section-anchor">Users should not rely on Claude as a singular source of truth and should carefully scrutinize any high-stakes advice given by Claude.</p>
+
+        <p>When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.</p>
+
+        <p id="sec-feedback" class="article-section-anchor">You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at <a href="mailto:feedback@anthropic.com" rel="nofollow noopener noreferrer" target="_blank">feedback@anthropic.com</a> with your thoughts or suggestions.</p>
+
+        <p>To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: <a href="https://www.anthropic.com/research" rel="nofollow noopener noreferrer" target="_blank">https://www.anthropic.com/research</a></p>
+      </article>
+
+      <!-- صندوق التفاعل والتقييم -->
+      <div class="reactions-card">
+        <p class="reactions-title">Did this answer your question?</p>
+        <div class="reactions-row">
+          <button type="button" class="reaction-btn" data-reaction="disappointed" aria-label="Disappointed Reaction" title="Disappointed">
+            <svg width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <circle cx="7.5" cy="7.5" r="6" stroke="currentColor"/>
+              <circle cx="5.4" cy="6" r=".75" fill="currentColor"/>
+              <circle cx="9.6" cy="6" r=".75" fill="currentColor"/>
+              <path d="M5 10.5 Q7.5 8.5 10 10.5" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="reaction-btn" data-reaction="neutral" aria-label="Neutral Reaction" title="Neutral">
+            <svg width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <circle cx="7.5" cy="7.5" r="6" stroke="currentColor"/>
+              <circle cx="5.4" cy="6" r=".75" fill="currentColor"/>
+              <circle cx="9.6" cy="6" r=".75" fill="currentColor"/>
+              <path d="M5.4 10 H9.6" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="reaction-btn" data-reaction="smiley" aria-label="Smiley Reaction" title="Smiley">
+            <svg width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <circle cx="7.5" cy="7.5" r="6" stroke="currentColor"/>
+              <circle cx="5.4" cy="6" r=".75" fill="currentColor"/>
+              <circle cx="9.6" cy="6" r=".75" fill="currentColor"/>
+              <path d="M5 9 Q7.5 11.5 10 9" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="reaction-status" id="reaction-status-text">Thank you for your feedback!</p>
+      </div>
+
+      <!-- المقالات ذات الصلة -->
+      <section class="related-articles" aria-label="Related articles">
+        <h2 class="related-heading">Related Articles</h2>
+        <ul class="related-list">
+          <li>
+            <a class="related-card" href="https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on">
+              <span class="related-card-title">Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on?</span>
+              <svg class="related-card-icon" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 1C2.67157 1 2 1.67157 2 2.5V12.5C2 13.3284 2.67157 14 3.5 14H11.5C12.3284 14 13 13.3284 13 12.5V4.91421C13 4.51639 12.842 4.13486 12.5607 3.85355L10.1464 1.43934C9.86514 1.15804 9.48361 1 9.08579 1H3.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5C4 4.77614 4.22386 5 4.5 5H7.5C7.77614 5 8 4.77614 8 4.5C8 4.22386 7.77614 4 7.5 4H4.5ZM4.5 7C4.22386 7 4 7.22386 4 7.5C4 7.77614 4.22386 8 4.5 8H10.5C10.7761 8 11 7.77614 11 7.5C11 7.22386 10.7761 7 10.5 7H4.5ZM4.5 10C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H10.5C10.7761 11 11 10.7761 11 10.5C11 10.2239 10.7761 10 10.5 10H4.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="related-card" href="https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy">
+              <span class="related-card-title">I’m planning to launch a product using the Claude API. What steps should I take to ensure I’m not violating Anthropic’s Usage Policy?</span>
+              <svg class="related-card-icon" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 1C2.67157 1 2 1.67157 2 2.5V12.5C2 13.3284 2.67157 14 3.5 14H11.5C12.3284 14 13 13.3284 13 12.5V4.91421C13 4.51639 12.842 4.13486 12.5607 3.85355L10.1464 1.43934C9.86514 1.15804 9.48361 1 9.08579 1H3.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5C4 4.77614 4.22386 5 4.5 5H7.5C7.77614 5 8 4.77614 8 4.5C8 4.22386 7.77614 4 7.5 4H4.5ZM4.5 7C4.22386 7 4 7.22386 4 7.5C4 7.77614 4.22386 8 4.5 8H10.5C10.7761 8 11 7.77614 11 7.5C11 7.22386 10.7761 7 10.5 7H4.5ZM4.5 10C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H10.5C10.7761 11 11 10.7761 11 10.5C11 10.2239 10.7761 10 10.5 10H4.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="related-card" href="https://support.claude.com/en/articles/11088861-use-research-on-claude">
+              <span class="related-card-title">Use research on Claude</span>
+              <svg class="related-card-icon" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 1C2.67157 1 2 1.67157 2 2.5V12.5C2 13.3284 2.67157 14 3.5 14H11.5C12.3284 14 13 13.3284 13 12.5V4.91421C13 4.51639 12.842 4.13486 12.5607 3.85355L10.1464 1.43934C9.86514 1.15804 9.48361 1 9.08579 1H3.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5C4 4.77614 4.22386 5 4.5 5H7.5C7.77614 5 8 4.77614 8 4.5C8 4.22386 7.77614 4 7.5 4H4.5ZM4.5 7C4.22386 7 4 7.22386 4 7.5C4 7.77614 4.22386 8 4.5 8H10.5C10.7761 8 11 7.77614 11 7.5C11 7.22386 10.7761 7 10.5 7H4.5ZM4.5 10C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H10.5C10.7761 11 11 10.7761 11 10.5C11 10.2239 10.7761 10 10.5 10H4.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="related-card" href="https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting">
+              <span class="related-card-title">Claude in Chrome troubleshooting</span>
+              <svg class="related-card-icon" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 1C2.67157 1 2 1.67157 2 2.5V12.5C2 13.3284 2.67157 14 3.5 14H11.5C12.3284 14 13 13.3284 13 12.5V4.91421C13 4.51639 12.842 4.13486 12.5607 3.85355L10.1464 1.43934C9.86514 1.15804 9.48361 1 9.08579 1H3.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5C4 4.77614 4.22386 5 4.5 5H7.5C7.77614 5 8 4.77614 8 4.5C8 4.22386 7.77614 4 7.5 4H4.5ZM4.5 7C4.22386 7 4 7.22386 4 7.5C4 7.77614 4.22386 8 4.5 8H10.5C10.7761 8 11 7.77614 11 7.5C11 7.22386 10.7761 7 10.5 7H4.5ZM4.5 10C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H10.5C10.7761 11 11 10.7761 11 10.5C11 10.2239 10.7761 10 10.5 10H4.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="related-card" href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">
+              <span class="related-card-title">Use Claude in Chrome safely</span>
+              <svg class="related-card-icon" width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M3 2.5C3 2.22386 3.22386 2 3.5 2H9.08579C9.21839 2 9.34557 2.05268 9.43934 2.14645L11.8536 4.56066C11.9473 4.65443 12 4.78161 12 4.91421V12.5C12 12.7761 11.7761 13 11.5 13H3.5C3.22386 13 3 12.7761 3 12.5V2.5ZM3.5 1C2.67157 1 2 1.67157 2 2.5V12.5C2 13.3284 2.67157 14 3.5 14H11.5C12.3284 14 13 13.3284 13 12.5V4.91421C13 4.51639 12.842 4.13486 12.5607 3.85355L10.1464 1.43934C9.86514 1.15804 9.48361 1 9.08579 1H3.5ZM4.5 4C4.22386 4 4 4.22386 4 4.5C4 4.77614 4.22386 5 4.5 5H7.5C7.77614 5 8 4.77614 8 4.5C8 4.22386 7.77614 4 7.5 4H4.5ZM4.5 7C4.22386 7 4 7.22386 4 7.5C4 7.77614 4.22386 8 4.5 8H10.5C10.7761 8 11 7.77614 11 7.5C11 7.22386 10.7761 7 10.5 7H4.5ZM4.5 10C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H10.5C10.7761 11 11 10.7761 11 10.5C11 10.2239 10.7761 10 10.5 10H4.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- جدول المحتويات الأيمن -->
+    <aside class="toc-aside" aria-label="On this page">
+      <div class="toc-label">On this page</div>
+      <ul class="toc-list">
+        <li><a href="#sec-overview" class="toc-link active">Overview</a></li>
+        <li><a href="#sec-hallucinations" class="toc-link">Why hallucinations happen</a></li>
+        <li><a href="#sec-verification" class="toc-link">Verifying sources & advice</a></li>
+        <li><a href="#sec-feedback" class="toc-link">Sharing feedback</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- ========================================================================
+       التذييل (Footer)
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <a href="https://support.claude.com/en/">
+          <img src="https://downloads.intercomcdn.com/i/o/487548/17213f6a445c8e6e874b1f4b/fad85208982e639d11b9108df895a293.png" alt="Claude Help Center">
+        </a>
+      </div>
+
+      <div class="footer-nav-groups">
+        <ul class="footer-list">
+          <li><a target="_blank" href="https://www.anthropic.com/product" rel="nofollow noreferrer noopener">Product</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/research" rel="nofollow noreferrer noopener">Research</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/company" rel="nofollow noreferrer noopener">Company</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/news" rel="nofollow noreferrer noopener">News</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/careers" rel="nofollow noreferrer noopener">Careers</a></li>
+        </ul>
+
+        <ul class="footer-list">
+          <li><a target="_blank" href="https://www.anthropic.com/terms" rel="nofollow noreferrer noopener">Terms of Service - Consumer</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/legal/commercial-terms" rel="nofollow noreferrer noopener">Terms of Service - Commercial</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/privacy" rel="nofollow noreferrer noopener">Privacy Policy</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/aup" rel="nofollow noreferrer noopener">Usage Policy</a></li>
+          <li><a target="_blank" href="https://www.anthropic.com/responsible-disclosure-policy" rel="nofollow noreferrer noopener">Responsible Disclosure Policy</a></li>
+          <li><a target="_blank" href="https://trust.anthropic.com/" rel="nofollow noreferrer noopener">Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       نافذة البحث الفوري (Search Modal)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-label="Search articles">
+    <div class="search-dialog">
+      <div class="search-header">
+        <svg width="17" height="17" viewBox="0 0 15 15" fill="none">
+          <path d="M10 6.5C10 8.433 8.433 10 6.5 10C4.567 10 3 8.433 3 6.5C3 4.567 4.567 3 6.5 3C8.433 3 10 4.567 10 6.5ZM9.30884 10.0159C8.53901 10.6318 7.56251 11 6.5 11C4.01472 11 2 8.98528 2 6.5C2 4.01472 4.01472 2 6.5 2C8.98528 2 11 4.01472 11 6.5C11 7.56251 10.6318 8.53901 10.0159 9.30884L12.8536 12.1464C13.0488 12.3417 13.0488 12.6583 12.8536 12.8536C12.6583 13.0488 12.3417 13.0488 12.1464 12.8536L9.30884 10.0159Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search for articles...">
+        <button type="button" id="close-search-btn" class="kbd-badge">ESC</button>
+      </div>
+      <div class="search-results" id="search-results-container">
+        <div class="search-empty">Start typing to search across all Claude Help Center articles...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       نافذة عرض صيغة Markdown
+       ======================================================================== -->
+  <div class="modal-backdrop" id="markdown-modal" role="dialog" aria-modal="true" aria-label="Article Markdown Source">
+    <div class="markdown-dialog">
+      <div class="markdown-header">
+        <span>Article source (Markdown)</span>
+        <button type="button" id="close-markdown-btn" class="kbd-badge">ESC</button>
+      </div>
+      <pre class="markdown-pre" id="markdown-source-text"></pre>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       البيانات والمنطق التفاعلي (Navigation Data & Interactive Scripts)
+       ======================================================================== -->
+  <script>
+    const HELP_CENTER_COLLECTIONS = [
+      {
+        id: "4078531",
+        name: "Claude",
+        url: "https://support.claude.com/en/collections/4078531-claude",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938300/973c6ca7d4e976daf15ed134dd98/141413.svg",
+        open: true,
+        articles: [],
+        subcollections: [
+          {
+            name: "Get started with Claude",
+            url: "https://support.claude.com/en/collections/9811058-get-started-with-claude",
+            articles: [
+              { title: "Get started with Claude", url: "https://support.claude.com/en/articles/8114491-get-started-with-claude" },
+              { title: "What are some things I can use Claude for?", url: "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for" },
+              { title: "Where can I access Claude?", url: "https://support.claude.com/en/articles/8461763-where-can-i-access-claude" },
+              { title: "How up-to-date is Claude's training data?", url: "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data" },
+              { title: "What interfaces can I use to access Claude?", url: "https://support.claude.com/en/articles/8114487-what-interfaces-can-i-use-to-access-claude" },
+              { title: "Verify your phone number", url: "https://support.claude.com/en/articles/8287232-verify-your-phone-number" },
+              { title: "How to gift a Claude subscription", url: "https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription" },
+              { title: "How to redeem a Claude gift subscription", url: "https://support.claude.com/en/articles/12938695-how-to-redeem-a-claude-gift-subscription" }
+            ]
+          },
+          {
+            name: "Account management",
+            url: "https://support.claude.com/en/collections/9811145-account-management",
+            articles: [
+              { title: "Log in to your Claude account", url: "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account" },
+              { title: "How to get support", url: "https://support.claude.com/en/articles/9015913-how-to-get-support" },
+              { title: "How do I change the email address associated with my account?", url: "https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account" },
+              { title: "Export your Claude data", url: "https://support.claude.com/en/articles/9450526-export-your-claude-data" },
+              { title: "Delete your Claude account", url: "https://support.claude.com/en/articles/9028421-delete-your-claude-account" }
+            ]
+          },
+          {
+            name: "Conversation management",
+            url: "https://support.claude.com/en/collections/18031977-conversation-management",
+            articles: [
+              { title: "Delete or rename a conversation", url: "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation" },
+              { title: "Share and unshare chats", url: "https://support.claude.com/en/articles/10593882-share-and-unshare-chats" },
+              { title: "Use Claude’s chat search and memory to build on previous context", url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" },
+              { title: "Use incognito chats", url: "https://support.claude.com/en/articles/12260368-use-incognito-chats" }
+            ]
+          },
+          {
+            name: "Features and capabilities",
+            url: "https://support.claude.com/en/collections/18031719-features-and-capabilities",
+            articles: [
+              { title: "What are artifacts and how do I use them?", url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them" },
+              { title: "Enable and use web search", url: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search" },
+              { title: "Use research on Claude", url: "https://support.claude.com/en/articles/11088861-use-research-on-claude" },
+              { title: "Upload files to Claude", url: "https://support.claude.com/en/articles/8241126-upload-files-to-claude" },
+              { title: "What are projects?", url: "https://support.claude.com/en/articles/9517075-what-are-projects" },
+              { title: "What are skills?", url: "https://support.claude.com/en/articles/12512176-what-are-skills" }
+            ]
+          },
+          {
+            name: "Personalization and settings",
+            url: "https://support.claude.com/en/collections/18031818-personalization-and-settings",
+            articles: [
+              { title: "Understanding Claude's personalization features", url: "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features" },
+              { title: "Customizing your appearance settings", url: "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings" },
+              { title: "How to use Claude in your preferred language", url: "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language" }
+            ]
+          },
+          {
+            name: "Troubleshooting",
+            url: "https://support.claude.com/en/collections/18032037-troubleshooting",
+            open: true,
+            articles: [
+              { title: "Troubleshoot Claude error messages", url: "https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages" },
+              { title: "Claude is providing incorrect or misleading responses. What’s going on?", url: "#", current: true },
+              { title: "Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on?", url: "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on" },
+              { title: "Adapt to new model personas after deprecations", url: "https://support.claude.com/en/articles/12738598-adapt-to-new-model-personas-after-deprecations" }
+            ]
+          },
+          {
+            name: "Usage and limits",
+            url: "https://support.claude.com/en/collections/18031876-usage-and-limits",
+            articles: [
+              { title: "Usage limit best practices", url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices" },
+              { title: "How do usage and length limits work?", url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" },
+              { title: "What is a limit reset?", url: "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "5953830",
+        name: "Pro, Max, and Ultra plans",
+        url: "https://support.claude.com/en/collections/5953830-pro-max-and-ultra-plans",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938301/38ac2cf80abb9aeb3af2b9bef14b/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "Pro plan",
+            url: "https://support.claude.com/en/collections/9811198-pro-plan",
+            articles: [
+              { title: "What is the Pro plan?", url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" },
+              { title: "How do I sign up for the Pro plan?", url: "https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan" }
+            ]
+          },
+          {
+            name: "Max plan",
+            url: "https://support.claude.com/en/collections/12394590-max-plan",
+            articles: [
+              { title: "What is the Max plan?", url: "https://support.claude.com/en/articles/11049741-what-is-the-max-plan" }
+            ]
+          },
+          {
+            name: "Ultra plan",
+            url: "https://support.claude.com/en/collections/19797488-ultra-plan",
+            articles: [
+              { title: "What is the Ultra plan?", url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9387370",
+        name: "Team and Enterprise plans",
+        url: "https://support.claude.com/en/collections/9387370-team-and-enterprise-plans",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938303/bd2bb85ba160e836164722a24249/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "Plan overviews",
+            url: "https://support.claude.com/en/collections/18901829-plan-overviews",
+            articles: [
+              { title: "What is the Enterprise plan?", url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan" },
+              { title: "What is the Team plan?", url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "17270717",
+        name: "Identity management (SSO, JIT, SCIM)",
+        url: "https://support.claude.com/en/collections/17270717-identity-management-sso-jit-scim",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938304/5ffb4feea1e2b255910fc58e99d4/141413.svg",
+        articles: [
+          { title: "Set up single sign-on (SSO)", url: "https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso" },
+          { title: "Set up JIT or SCIM provisioning", url: "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "19667525",
+        name: "Claude Cowork",
+        url: "https://support.claude.com/en/collections/19667525-claude-cowork",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938305/82c5bcb41f8e2bd785c0eb70f331/141413.svg",
+        articles: [
+          { title: "Get started with Claude Cowork", url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" },
+          { title: "Use Claude Cowork safely", url: "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "14445694",
+        name: "Claude Code",
+        url: "https://support.claude.com/en/collections/14445694-claude-code",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938306/369fee943d6bccaf717f37dc2f67/141413.svg",
+        articles: [
+          { title: "Claude Code model configuration", url: "https://support.claude.com/en/articles/11940350-claude-code-model-configuration" },
+          { title: "Use Claude Code with your Pro, Max, or Ultra plan", url: "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan" },
+          { title: "Claude Code FAQ", url: "https://support.claude.com/en/articles/12386420-claude-code-faq" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "16163169",
+        name: "Claude Desktop",
+        url: "https://support.claude.com/en/collections/16163169-claude-desktop",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938307/fa132ef7a8309dae7de43cfb255a/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "General",
+            url: "https://support.claude.com/en/collections/17879568-general",
+            articles: [
+              { title: "Install Claude Desktop", url: "https://support.claude.com/en/articles/10065433-install-claude-desktop" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "9387080",
+        name: "Claude Mobile apps",
+        url: "https://support.claude.com/en/collections/9387080-claude-mobile-apps",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938308/b28bba196793ef62db6f92187ce8/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "General",
+            url: "https://support.claude.com/en/collections/10788716-general",
+            articles: [
+              { title: "Use voice mode", url: "https://support.claude.com/en/articles/11101966-use-voice-mode" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "5370014",
+        name: "Claude API and Console",
+        url: "https://support.claude.com/en/collections/5370014-claude-api-and-console",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938309/4becad479ed9755dc0a561a64e19/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "Use the Claude API and Console",
+            url: "https://support.claude.com/en/collections/9811457-use-the-claude-api-and-console",
+            articles: [
+              { title: "How can I access the Claude API?", url: "https://support.claude.com/en/articles/8114521-how-can-i-access-the-claude-api" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "15399129",
+        name: "Connectors",
+        url: "https://support.claude.com/en/collections/15399129-connectors",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938310/fc1b2b288ad56a87197b85e8d8bc/141413.svg",
+        articles: [],
+        subcollections: [
+          {
+            name: "General",
+            url: "https://support.claude.com/en/collections/17879426-general",
+            articles: [
+              { title: "Use connectors to extend Claude's capabilities", url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "18031491",
+        name: "Claude in Chrome",
+        url: "https://support.claude.com/en/collections/18031491-claude-in-chrome",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938311/0ed8318ca7ceb7754cad55808a88/141413.svg",
+        articles: [
+          { title: "Get started with Claude in Chrome", url: "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" },
+          { title: "Use Claude in Chrome safely", url: "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" },
+          { title: "Claude in Chrome troubleshooting", url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "12630177",
+        name: "Claude for Education",
+        url: "https://support.claude.com/en/collections/12630177-claude-for-education",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938314/acd6815491163db4c65734007fac/141413.svg",
+        articles: [
+          { title: "Use Claude for Education at your university", url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "4078534",
+        name: "Privacy and legal",
+        url: "https://support.claude.com/en/collections/4078534-privacy-and-legal",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938313/7688fef0ae55bbeb469de0fa7556/141413.svg",
+        articles: [
+          { title: "Where can I learn more about Anthropic's Privacy practices?", url: "https://support.claude.com/en/articles/10035659-where-can-i-learn-more-about-anthropic-s-privacy-practices" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "4078535",
+        name: "Safeguards",
+        url: "https://support.claude.com/en/collections/4078535-safeguards",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938315/93439536bbfa052d2e231211d48c/141413.svg",
+        articles: [
+          { title: "Our Approach to User Safety", url: "https://support.claude.com/en/articles/8106465-our-approach-to-user-safety" }
+        ],
+        subcollections: []
+      },
+      {
+        id: "4078537",
+        name: "Amazon Bedrock",
+        url: "https://support.claude.com/en/collections/4078537-amazon-bedrock",
+        icon: "https://downloads.intercomcdn.com/i/hc/icons/v3/lupk8zyo/938316/868fe8577ba4ba9e65d00791433e/141413.svg",
+        articles: [
+          { title: "What is Amazon Bedrock?", url: "https://support.claude.com/en/articles/7996918-what-is-amazon-bedrock" }
+        ],
+        subcollections: []
+      }
+    ];
+
+    const CHEVRON_SVG = `<svg width="14" height="14" viewBox="0 0 15 15" fill="none"><path d="M6.1584 3.13508C6.35985 2.94621 6.67627 2.95642 6.86514 3.15788L10.6151 7.15788C10.7954 7.3502 10.7954 7.64949 10.6151 7.84182L6.86514 11.8418C6.67627 12.0433 6.35985 12.0535 6.1584 11.8646C5.95694 11.6757 5.94673 11.3593 6.1356 11.1579L9.565 7.49985L6.1356 3.84182C5.94673 3.64036 5.95694 3.32394 6.1584 3.13508Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>`;
+
+    const sidebarTree = document.getElementById('sidebar-tree');
+    const searchIndex = [];
+
+    HELP_CENTER_COLLECTIONS.forEach(col => {
+      const li = document.createElement('li');
+      li.className = 'nav-collection';
+      li.setAttribute('data-open', col.open ? 'true' : 'false');
+
+      const hasChildren = (col.subcollections && col.subcollections.length > 0) || (col.articles && col.articles.length > 0);
+
+      let html = `
+        <div class="nav-row">
+          <a class="nav-collection-link" href="${col.url}" title="${col.name}">
+            <img class="nav-icon" src="${col.icon}" alt="" loading="lazy">
+            <span>${col.name}</span>
+          </a>
+          ${hasChildren ? `<button type="button" class="nav-chevron-btn" aria-label="Toggle ${col.name}">${CHEVRON_SVG}</button>` : ''}
+        </div>
+      `;
+
+      if (hasChildren) {
+        html += `<ul class="nav-children">`;
+
+        if (col.articles && col.articles.length > 0) {
+          html += `<div class="nav-articles-group">`;
+          col.articles.forEach(art => {
+            searchIndex.push({ title: art.title, url: art.url, category: col.name });
+            html += `<li><a class="nav-article-link" href="${art.url}" ${art.current ? 'aria-current="page"' : ''}>${art.title}</a></li>`;
+          });
+          html += `</div>`;
+        }
+
+        if (col.subcollections && col.subcollections.length > 0) {
+          col.subcollections.forEach(sub => {
+            const subHasArticles = sub.articles && sub.articles.length > 0;
+            html += `
+              <li class="nav-subcollection" data-open="${sub.open ? 'true' : 'false'}">
+                <div class="nav-row">
+                  <a class="nav-sub-link ${sub.open ? 'active-parent' : ''}" href="${sub.url}">${sub.name}</a>
+                  ${subHasArticles ? `<button type="button" class="nav-chevron-btn" aria-label="Toggle ${sub.name}">${CHEVRON_SVG}</button>` : ''}
+                </div>
+            `;
+            if (subHasArticles) {
+              html += `<ul class="nav-children nav-articles-group">`;
+              sub.articles.forEach(art => {
+                searchIndex.push({ title: art.title, url: art.url, category: `${col.name} › ${sub.name}` });
+                html += `<li><a class="nav-article-link" href="${art.url}" ${art.current ? 'aria-current="page"' : ''}>${art.title}</a></li>`;
+              });
+              html += `</ul>`;
+            }
+            html += `</li>`;
+          });
+        }
+
+        html += `</ul>`;
+      }
+
+      li.innerHTML = html;
+      sidebarTree.appendChild(li);
+    });
+
+    // طي وفتح القوائم الجانبية
+    sidebarTree.addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-chevron-btn');
+      if (!btn) return;
+      const item = btn.closest('.nav-collection, .nav-subcollection');
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', !isOpen);
+    });
+
+    // زر قائمة التنقل في الهواتف والأجهزة اللوحية
+    const mobileNavBtn = document.getElementById('mobile-nav-btn');
+    const docsSidebar = document.getElementById('docs-sidebar');
+    mobileNavBtn.addEventListener('click', () => {
+      const isVisible = docsSidebar.classList.toggle('mobile-visible');
+      mobileNavBtn.setAttribute('aria-expanded', isVisible);
+    });
+
+    // إغلاق قائمة الهاتف تلقائياً عند تكبير الشاشة لسطح المكتب
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 900) {
+        docsSidebar.classList.remove('mobile-visible');
+        mobileNavBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // توليد نص Markdown
+    function getArticleMarkdown() {
+      const title = document.querySelector('.article-title').innerText.trim();
+      const paragraphs = Array.from(document.querySelectorAll('#article-body-content p'))
+        .map(p => p.innerText.trim())
+        .filter(Boolean);
+      return `# ${title}\n\n${paragraphs.join('\n\n')}\n\nSource: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on`;
+    }
+
+    // زر نسخ المقال
+    const copyLlmBtn = document.getElementById('copy-llm-btn');
+    const copyLlmLabel = document.getElementById('copy-llm-label');
+    copyLlmBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(getArticleMarkdown()).then(() => {
+        copyLlmLabel.innerText = 'Copied';
+        setTimeout(() => {
+          copyLlmLabel.innerText = 'Copy for LLM';
+        }, 2000);
+      });
+    });
+
+    // القائمة المنسدلة للإجراءات
+    const moreActionsBtn = document.getElementById('more-actions-btn');
+    const actionsDropdown = document.getElementById('actions-dropdown');
+    moreActionsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = actionsDropdown.classList.toggle('open');
+      moreActionsBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', () => {
+      actionsDropdown.classList.remove('open');
+      moreActionsBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // نافذة عرض Markdown
+    const markdownModal = document.getElementById('markdown-modal');
+    const viewMarkdownBtn = document.getElementById('view-markdown-btn');
+    const closeMarkdownBtn = document.getElementById('close-markdown-btn');
+    const markdownSourceText = document.getElementById('markdown-source-text');
+
+    viewMarkdownBtn.addEventListener('click', () => {
+      markdownSourceText.textContent = getArticleMarkdown();
+      markdownModal.classList.add('open');
+    });
+
+    closeMarkdownBtn.addEventListener('click', () => markdownModal.classList.remove('open'));
+    markdownModal.addEventListener('click', (e) => {
+      if (e.target === markdownModal) markdownModal.classList.remove('open');
+    });
+
+    // أزرار التقييم
+    const reactionBtns = document.querySelectorAll('.reaction-btn');
+    const reactionStatus = document.getElementById('reaction-status-text');
+    reactionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        reactionBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        reactionStatus.style.display = 'block';
+      });
+    });
+
+    // مبدل اللغة
+    const languageSelector = document.getElementById('language-selector');
+    const localeDisplay = document.getElementById('locale-display');
+    languageSelector.addEventListener('change', (e) => {
+      localeDisplay.textContent = e.target.value;
+    });
+
+    // نافذة البحث الفوري
+    const searchModal = document.getElementById('search-modal');
+    const desktopSearchBtn = document.getElementById('desktop-search-btn');
+    const mobileSearchBtn = document.getElementById('mobile-search-btn');
+    const closeSearchBtn = document.getElementById('close-search-btn');
+    const searchInput = document.getElementById('search-input');
+    const searchResultsContainer = document.getElementById('search-results-container');
+
+    function openSearchModal() {
+      searchModal.classList.add('open');
+      searchInput.focus();
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.remove('open');
+      searchInput.value = '';
+      searchResultsContainer.innerHTML = `<div class="search-empty">Start typing to search across all Claude Help Center articles...</div>`;
+    }
+
+    desktopSearchBtn.addEventListener('click', openSearchModal);
+    mobileSearchBtn.addEventListener('click', openSearchModal);
+    closeSearchBtn.addEventListener('click', closeSearchModal);
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeSearchModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        markdownModal.classList.remove('open');
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (!query) {
+        searchResultsContainer.innerHTML = `<div class="search-empty">Start typing to search across all Claude Help Center articles...</div>`;
+        return;
+      }
+
+      const matches = searchIndex.filter(item =>
+        item.title.toLowerCase().includes(query) || item.category.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        searchResultsContainer.innerHTML = `<div class="search-empty">No results found for "<strong>${e.target.value}</strong>".</div>`;
+        return;
+      }
+
+      searchResultsContainer.innerHTML = matches.map(item => `
+        <a class="search-result-item" href="${item.url}">
+          <div class="search-result-title">${item.title}</div>
+          <div class="search-result-cat">${item.category}</div>
+        </a>
+      `).join('');
+    });
+
+    // جدول المحتويات الأيمن
+    const tocLinks = document.querySelectorAll('.toc-link');
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
