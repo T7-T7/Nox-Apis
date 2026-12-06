@@ -54,12 +54,12 @@ export default async function DashboardOverviewPage() {
           <h1>أهلًا، {name}</h1>
           <p>هذه مساحتك لإدارة حسابك والوصول إلى خدمات Nox.</p>
         </div>
-        <Link href="/settings" className="overview-primary-link">إعدادات الحساب <span aria-hidden="true">←</span></Link>
+        <Link href="/settings" className="overview-primary-link">إعدادات الحساب</Link>
       </section>
 
       <section className="overview-top-grid" aria-label="ملخص الحساب">
         <article className="overview-card overview-account-card">
-          <div className="overview-card-heading"><span>الحساب الشخصي</span><Link href="/settings">إدارة الحساب <span>←</span></Link></div>
+          <div className="overview-card-heading"><span>الحساب الشخصي</span><Link href="/settings">إدارة الحساب</Link></div>
           <div className="overview-identity">
             <div className="overview-avatar">{avatarUrl ? <img src={avatarUrl} alt="" referrerPolicy="no-referrer"/> : <span>{name.slice(0,1).toUpperCase()}</span>}</div>
             <div className="overview-identity-copy"><strong>{name}</strong><span dir="ltr">{user.email ?? "—"}</span></div>
@@ -77,7 +77,7 @@ export default async function DashboardOverviewPage() {
             <div className="overview-workspace-symbol" aria-hidden="true"><span/><span/><span/><span/></div>
             <strong>بوابة واحدة لخدماتك</strong>
             <p>استكشف واجهات الخدمات المتاحة واستخدم مسارات Nox مباشرة في تطبيقاتك.</p>
-            <Link href="/api/openapi.json" className="overview-text-link">عرض مرجع API <span>↖</span></Link>
+            <Link href="/api/openapi.json" className="overview-text-link">عرض مرجع API</Link>
           </div>
         </article>
       </section>
@@ -92,7 +92,7 @@ export default async function DashboardOverviewPage() {
             <div className="overview-service-top"><span className="overview-service-icon">{service.icon}</span><span className="overview-service-type">{service.type}</span></div>
             <h3>{service.name}</h3>
             <p>{service.description}</p>
-            <div className="overview-endpoint"><code dir="ltr">{service.endpoint}</code><Link href="/api/openapi.json" aria-label={`مرجع ${service.name}`}>↖</Link></div>
+            <div className="overview-endpoint"><code dir="ltr">{service.endpoint}</code><Link href="/api/openapi.json" aria-label={`مرجع ${service.name}`}></Link></div>
           </article>)}
         </div>
       </section>
