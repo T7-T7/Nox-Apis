@@ -29,3 +29,9 @@
 @media(max-width:760px){.overview-content{width:calc(100% - 30px);padding-top:20px}.overview-welcome{align-items:flex-start;flex-direction:column;padding:20px;gap:16px}.overview-welcome h1{font-size:26px}.overview-primary-link{min-height:40px}.overview-top-grid{grid-template-columns:1fr}.overview-card{padding:18px}.overview-workspace-body{padding-top:16px}.overview-services-grid{grid-template-columns:1fr;gap:9px}.overview-section{margin-top:27px}.overview-section-title h2{font-size:19px}}
 @media(max-width:420px){.overview-account-details{grid-template-columns:1fr 1fr}.overview-account-details>div:last-child{grid-column:1/-1}.overview-footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.overview-primary-link,.overview-service-card{transition:none}}
+/* Keep filled action links readable even after the browser marks them as visited. */
+.overview-primary-link,
+.overview-primary-link:visited,
+.overview-primary-link:hover,
+.overview-primary-link:focus-visible{color:#080808;-webkit-text-fill-color:#080808}
+.overview-primary-link *{color:inherit;-webkit-text-fill-color:inherit}
