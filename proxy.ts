@@ -5,12 +5,13 @@ export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const path = request.nextUrl.pathname;
-  const protectedRoutes = ["/keys", "/playground", "/usage", "/upgrade", "/settings", "/chat", "/dashboard"];
+  const protectedRoutes = ["/keys", "/playground", "/usage", "/upgrade", "/settings", "/chat", "/dashboard", "/organizations"];
   const protectedRoute = protectedRoutes.some(route => path === route || path.startsWith(`${route}/`));
+  const onboardingRoute = path === "/onboarding" || path.startsWith("/onboarding/");
   const authRoute = path === "/login" || path === "/signup";
 
   if (!url || !key) {
-    if (protectedRoute) {
+    if (protectedRoute || onboardingRoute) {
       const destination = new URL("/login", request.url);
       destination.searchParams.set("next", `${path}${request.nextUrl.search}`);
       return NextResponse.redirect(destination);
@@ -21,9 +22,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
     cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
+      getAll() { return request.cookies.getAll(); },
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
@@ -35,12 +34,26 @@ export async function proxy(request: NextRequest) {
 
   const { data: claimsData } = await supabase.auth.getClaims();
   const claims = claimsData?.claims;
-  if (protectedRoute) response.headers.set("Cache-Control", "private, no-store, max-age=0");
-
-  if (protectedRoute && !claims) {
+  if ((protectedRoute || onboardingRoute) && !claims) {
     const destination = new URL("/login", request.url);
     destination.searchParams.set("next", `${path}${request.nextUrl.search}`);
     return copyCookies(response, NextResponse.redirect(destination));
+  }
+
+  if (claims && (protectedRoute || onboardingRoute)) {
+    const { data: status, error } = await supabase.rpc("bmg_get_onboarding_status");
+    const onboarding = status as { required?: boolean; completed?: boolean } | null;
+    const needsOnboarding = !error && onboarding?.required === true && onboarding.completed !== true;
+    if (needsOnboarding && !onboardingRoute) {
+      return copyCookies(response, NextResponse.redirect(new URL("/onboarding", request.url)));
+    }
+    if (onboardingRoute && !needsOnboarding) {
+      return copyCookies(response, NextResponse.redirect(new URL("/dashboard", request.url)));
+    }
+    if (error && protectedRoute) {
+      return copyCookies(response, NextResponse.redirect(new URL("/onboarding?error=status", request.url)));
+    }
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
   }
 
   if (authRoute && claims) {
@@ -62,14 +75,8 @@ function copyCookies(source: NextResponse, destination: NextResponse) {
 
 export const config = {
   matcher: [
-    "/keys",
-    "/playground",
-    "/usage",
-    "/upgrade",
-    "/settings",
-    "/chat",
-    "/dashboard/:path*",
-    "/login",
-    "/signup",
+    "/keys", "/playground", "/usage", "/upgrade", "/settings", "/chat",
+    "/dashboard/:path*", "/organizations/:path*", "/onboarding/:path*",
+    "/onboarding", "/login", "/signup",
   ],
 };
