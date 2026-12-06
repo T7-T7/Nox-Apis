@@ -9,55 +9,40 @@
 .mobile-menu summary { width: 38px; height: 38px; display: grid; align-content: center; justify-items: center; gap: 5px; border: 1px solid var(--border); border-radius: 7px; cursor: pointer; list-style: none; }
 .mobile-menu summary::-webkit-details-marker { display: none; }
 .mobile-menu summary span { width: 15px; height: 1.5px; background: var(--text); }
-/* Rebuilt mobile drawer: keep the existing details/summary trigger and native open/close behavior. */
+/* Floating mobile navigation panel; the original summary trigger remains unchanged. */
 .mobile-menu-panel {
   position: fixed;
-  inset-block: 64px 0;
-  inset-inline-end: 0;
-  width: min(310px, 86vw);
-  height: calc(100dvh - 64px);
-  min-height: calc(100vh - 64px);
+  top: 64px;
+  inset-inline-end: 16px;
+  width: min(270px, calc(100vw - 32px));
+  max-height: calc(100dvh - 80px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
+  gap: 2px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0 14px 18px;
-  border: 0;
-  border-block: 1px solid var(--border);
-  border-inline-start: 1px solid var(--border);
-  border-radius: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: #000;
-  box-shadow: -42vw 0 0 42vw rgba(0,0,0,.48);
+  box-shadow: 0 16px 44px rgba(0,0,0,.5);
   z-index: 50;
 }
-.mobile-menu-panel::before {
-  content: "التنقل";
-  display: flex;
-  flex: 0 0 64px;
-  align-items: center;
-  padding-inline: 4px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-}
 .mobile-menu-panel a {
-  min-height: 48px;
+  min-height: 42px;
   display: flex;
   align-items: center;
-  padding: 0 13px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: #0a0a0a;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--muted);
   font-size: 13px;
-  transition: background .16s ease, border-color .16s ease, color .16s ease;
+  transition: color .16s ease;
 }
 .mobile-menu-panel a:hover {
-  border-color: var(--border-hover);
-  background: #141414;
+  background: transparent;
   color: var(--text);
 }
 .site-layout { width: min(1440px, 100%); margin: 0 auto; display: grid; grid-template-columns: 218px minmax(0,1fr); align-items: start; direction: rtl; }
