@@ -10,7 +10,6 @@ const links = [
   ["/keys", "مفاتيح API", "DEVELOPMENT"],
   ["/organizations", "المؤسسات", "WORKSPACE"],
   ["/settings", "الإعدادات", "ACCOUNT"],
-  ["/", "الصفحة الرئيسية", "NOX"],
 ] as const;
 
 const styles = `
