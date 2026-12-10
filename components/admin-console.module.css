@@ -110,3 +110,17 @@
 .barRow>div{border-radius:99px;overflow:hidden}.barRow i{border-radius:99px;background:var(--accent)}
 @media(max-width:650px){.headerActions button,.headerActions a,.actions button{min-height:40px}}
 
+
+.skeletonLoading{display:grid;gap:12px;padding:14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.skeletonTitle,.skeletonLine,.skeletonGrid i,.skeletonPanel{display:block;position:relative;overflow:hidden;background:var(--surface-2);border-radius:8px;min-height:14px}
+.skeletonTitle{width:min(42%,220px);height:24px;margin:0 auto 12px}
+.skeletonLine{width:62%;height:12px}
+.skeletonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skeletonGrid i{height:64px}
+.skeletonPanel{height:118px}
+.skeletonTitle::after,.skeletonLine::after,.skeletonGrid i::after,.skeletonPanel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 8%,transparent),transparent);animation:adminSkeletonShimmer 1.35s ease-in-out infinite}
+.skeletonLoading .skeletonGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes adminSkeletonShimmer{100%{transform:translateX(100%)}}
+@media(max-width:650px){.skeletonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.skeletonPanel{height:150px}}
+@media(prefers-reduced-motion:reduce){.skeletonTitle::after,.skeletonLine::after,.skeletonGrid i::after,.skeletonPanel::after{animation:none;transform:none;opacity:.25}}
