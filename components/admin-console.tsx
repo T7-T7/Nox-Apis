@@ -175,7 +175,7 @@ export default function AdminConsole(){
    const result=data as unknown as AdminRequestLogsResponse;
    setRequestLogs(result.items||[]);setRequestLogsTotal(result.total||0);
    setRequestLogsPage(result.page||page);setRequestLogsTotalPages(result.totalPages||1);
-  }catch(e){setError(e instanceof Error?e.message:"تعذر تحميل سجلات الطلبات.");}
+  }catch(e){const message=e&&typeof e==="object"&&"message" in e?String(e.message):e instanceof Error?e.message:"خطأ غير معروف";setError("تعذر تحميل سجلات الطلبات: "+message);}
   finally{setBusy(false);}
  },[supabase,requestLogsService,requestLogsUser,requestLogsResult,requestLogsStatus,requestLogsHours,requestLogsOrganization,requestLogsProject]);
  useEffect(()=>{if(tab==="analytics"&&ready&&user&&["admin","owner"].includes(role))void loadRequestLogs(1)},[tab,ready,user,role,loadRequestLogs]);
@@ -424,8 +424,8 @@ export default function AdminConsole(){
   finally{setBusy(false);}
  };
 
- if(!ready)return <main className={styles.loading}>جارٍ التحقق من صلاحيات الإدارة…</main>;
- if(!user)return <main className={styles.loading}>جارٍ تحويلك إلى تسجيل الدخول…</main>;
+ if(!ready)return <main className={styles.loading} aria-busy="true"><div className={styles.skeletonTitle}/><div className={styles.skeletonGrid}><i/><i/><i/></div><div className={styles.skeletonPanel}/><span className={styles.srOnly}>جارٍ التحقق من صلاحيات الإدارة</span></main>;
+ if(!user)return <main className={styles.loading} aria-busy="true"><div className={styles.skeletonTitle}/><div className={styles.skeletonPanel}/><span className={styles.srOnly}>جارٍ تحويلك إلى تسجيل الدخول</span></main>;
  if(!["admin","owner"].includes(role))return <main className={styles.denied}><h1>لا تملك صلاحية الوصول</h1><p>هذه المنطقة مخصصة لإدارة المنصة.</p><Link href="/dashboard">العودة إلى لوحة المطور</Link></main>;
 
  return <div className={styles.shell} dir="rtl">
@@ -435,7 +435,7 @@ export default function AdminConsole(){
   </header>
   <nav className={styles.adminTabs} role="tablist" aria-label="أقسام إدارة المنصة" aria-orientation="horizontal">{TABS.map((t,index)=><button type="button" key={t.id} id={"admin-tab-"+t.id} role="tab" aria-selected={tab===t.id} aria-controls="admin-tab-panel" tabIndex={tab===t.id?0:-1} onClick={()=>setTab(t.id)} onKeyDown={event=>{let next=index;if(event.key==="ArrowLeft")next=(index+1)%TABS.length;else if(event.key==="ArrowRight")next=(index-1+TABS.length)%TABS.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=TABS.length-1;else return;event.preventDefault();setTab(TABS[next].id);document.getElementById("admin-tab-"+TABS[next].id)?.focus()}} className={tab===t.id?styles.active:""}>{t.label}</button>)}</nav>
   <section className={styles.main} id="admin-tab-panel" role="tabpanel" aria-labelledby={"admin-tab-"+tab} tabIndex={0}>
-   {error&&<div className={styles.error}>{error}</div>}{notice&&<div className={styles.notice}>{notice}</div>}{busy&&<div className={styles.busy}>جارٍ تنفيذ العملية…</div>}
+   {error&&<div className={styles.error}>{error}</div>}{notice&&<div className={styles.notice}>{notice}</div>}{busy&&<div className={styles.skeletonLoading} role="status" aria-label="جارٍ التحميل"><div className={styles.skeletonLine}/><div className={styles.skeletonGrid}><i/><i/><i/></div><div className={styles.skeletonPanel}/></div>}
    {tab==="overview"&&<><div className={styles.stats}><article><small>المستخدمون</small><strong>{profiles.length}</strong></article><article><small>المشرفون</small><strong>{profiles.filter(p=>p.role==="admin").length}</strong></article><article><small>الخدمات النشطة</small><strong>{services.filter(s=>s.status==="active"&&!s.archived_at).length}</strong></article><article><small>الحوادث المفتوحة</small><strong>{incidents.filter(i=>i.status!=="resolved").length}</strong></article><article><small>نوافذ الصيانة المفعلة</small><strong>{maintenance.filter(m=>m.enabled).length}</strong></article></div><section className={styles.panel}><h2>آخر عمليات الإدارة</h2>{audit.slice(0,8).map(a=><div className={styles.auditRow} key={a.id}><b>{a.action}</b><span>{a.entity_type} · {a.entity_id||"—"}</span><time>{date(a.created_at)}</time></div>)}{!audit.length&&<p className={styles.empty}>لا توجد عمليات مسجلة بعد.</p>}</section></>}
    {tab==="analytics"&&<section className={styles.panel}>
     <div className={styles.toolbar}><h2>تحليلات المنصة</h2><div className={styles.actions}><button onClick={()=>exportAnalytics("csv")} disabled={!analytics}>تصدير CSV</button><button onClick={()=>exportAnalytics("json")} disabled={!analytics}>تصدير JSON</button><button onClick={()=>window.print()}>تصدير PDF / طباعة</button></div></div>
