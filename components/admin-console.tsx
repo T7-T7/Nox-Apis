@@ -49,6 +49,10 @@ export default function AdminConsole(){
  const [ready,setReady]=useState(false);
  const [tab,setTab]=useState<Tab>("overview");
  const [busy,setBusy]=useState(false);
+ const [dataLoading,setDataLoading]=useState(true);
+ const [analyticsLoading,setAnalyticsLoading]=useState(false);
+ const [requestLogsLoading,setRequestLogsLoading]=useState(false);
+ const [auditLoading,setAuditLoading]=useState(false);
  const [error,setError]=useState("");
  const [notice,setNotice]=useState("");
  const [profiles,setProfiles]=useState<Profile[]>([]);
@@ -107,7 +111,7 @@ export default function AdminConsole(){
 
  const load=useCallback(async()=>{
   if(!supabase||!user)return;
-  setBusy(true);setError("");
+  setBusy(true);setDataLoading(true);setError("");
   try{
    const [p,s,pl,au,inc,iu,mw,k,al,dep]=await Promise.all([
     supabase.from("profiles").select("id,email,display_name,role,plan,plan_source,plan_expires_at,account_status,created_at").order("created_at",{ascending:false}),
@@ -125,7 +129,7 @@ export default function AdminConsole(){
    setProfiles((p.data||[]) as Profile[]);setServices((s.data||[]) as Service[]);
    setPlans((pl.data||[]) as Plan[]);setAudit((au.data||[]) as Audit[]);setIncidents((inc.data||[]) as Incident[]);setIncidentUpdates((iu.data||[]) as IncidentUpdate[]);setMaintenance((mw.data||[]) as Maintenance[]);setApiKeys((k.data||[]) as unknown as AdminKey[]);setAdminLimit((al.data||null) as AdminLimit|null);setDependencies((dep.data||[]) as ServiceDependency[]);
   }catch(e){setError(e instanceof Error?e.message:"تعذر تحميل بيانات الإدارة.");}
-  finally{setBusy(false);}
+  finally{setBusy(false);setDataLoading(false);}
  },[supabase,user]);
 
  useEffect(()=>{
@@ -151,7 +155,7 @@ export default function AdminConsole(){
  const filteredKeys=useMemo(()=>apiKeys.filter(k=>(keyStatus==="all"||(keyStatus==="active"&&(!k.expiresAt||new Date(k.expiresAt)>new Date()))||(keyStatus==="expired"&&!!k.expiresAt&&new Date(k.expiresAt)<=new Date()))&&[k.label,k.keyPrefix,k.email,k.displayName,k.userId,k.scopes.join(" ")].some(v=>String(v||"").toLowerCase().includes(keyQuery.toLowerCase()))),[apiKeys,keyStatus,keyQuery]);
  const loadAnalytics=useCallback(async()=>{
   if(!supabase)return;
-  setBusy(true);setError("");
+  setBusy(true);setAnalyticsLoading(true);setError("");
   try{
    const {data,error}=await supabase.rpc("bmg_get_admin_analytics",{p_days:analyticsDays,p_service:analyticsService||undefined,p_user_id:analyticsUser||undefined,p_category:analyticsCategory||undefined,p_status_code:analyticsStatus?Number(analyticsStatus):undefined});
    if(error)throw error;
@@ -163,7 +167,7 @@ export default function AdminConsole(){
  useEffect(()=>{if(!supabase||!ready||!["admin","owner"].includes(role))return;let active=true;Promise.all([supabase.from("organizations").select("id,name").order("name"),supabase.from("projects").select("id,organization_id,name").order("name")]).then(([o,p])=>{if(!active)return;if(o.error||p.error){setError(o.error?.message||p.error?.message||"تعذر تحميل المؤسسات والمشاريع.");return}setScopeOrganizations((o.data||[]) as ScopeOrganization[]);setScopeProjects((p.data||[]) as ScopeProject[])});return()=>{active=false}},[supabase,ready,role]);
  const loadRequestLogs=useCallback(async(page:number=1)=>{
   if(!supabase)return;
-  setBusy(true);setError("");
+  setBusy(true);setRequestLogsLoading(true);setError("");
   try{
    const {data,error}=await supabase.rpc("bmg_admin_get_request_logs",{
     p_page:page,p_page_size:25,p_service:requestLogsService||undefined,
@@ -176,12 +180,12 @@ export default function AdminConsole(){
    setRequestLogs(result.items||[]);setRequestLogsTotal(result.total||0);
    setRequestLogsPage(result.page||page);setRequestLogsTotalPages(result.totalPages||1);
   }catch(e){const message=e&&typeof e==="object"&&"message" in e?String(e.message):e instanceof Error?e.message:"خطأ غير معروف";setError("تعذر تحميل سجلات الطلبات: "+message);}
-  finally{setBusy(false);}
+  finally{setBusy(false);setRequestLogsLoading(false);}
  },[supabase,requestLogsService,requestLogsUser,requestLogsResult,requestLogsStatus,requestLogsHours,requestLogsOrganization,requestLogsProject]);
  useEffect(()=>{if(tab==="analytics"&&ready&&user&&["admin","owner"].includes(role))void loadRequestLogs(1)},[tab,ready,user,role,loadRequestLogs]);
  const loadAuditLogs=useCallback(async(page:number=1)=>{
   if(!supabase)return;
-  setBusy(true);setError("");
+  setBusy(true);setAuditLoading(true);setError("");
   try{
    const {data,error}=await supabase.rpc("bmg_admin_get_audit_logs",{
     p_page:page,p_page_size:25,p_actor_id:auditActor||undefined,
@@ -193,7 +197,7 @@ export default function AdminConsole(){
    setAuditRows(result.items||[]);setAuditRowsTotal(result.total||0);
    setAuditRowsPage(result.page||page);setAuditRowsTotalPages(result.totalPages||1);
   }catch(e){setError(e instanceof Error?e.message:"تعذر تحميل سجل التدقيق.");}
-  finally{setBusy(false);}
+  finally{setBusy(false);setAuditLoading(false);}
  },[supabase,auditActor,auditAction,auditEntityType,auditQuery,auditHours]);
  useEffect(()=>{if(tab==="audit"&&ready&&user&&["admin","owner"].includes(role))void loadAuditLogs(1)},[tab,ready,user,role,loadAuditLogs]);
  const exportCenterFile=(format:"json"|"csv")=>{
@@ -424,19 +428,19 @@ export default function AdminConsole(){
   finally{setBusy(false);}
  };
 
- if(!ready)return <main className={styles.loading} aria-busy="true"><div className={styles.skeletonTitle}/><div className={styles.skeletonGrid}><i/><i/><i/></div><div className={styles.skeletonPanel}/><span className={styles.srOnly}>جارٍ التحقق من صلاحيات الإدارة</span></main>;
- if(!user)return <main className={styles.loading} aria-busy="true"><div className={styles.skeletonTitle}/><div className={styles.skeletonPanel}/><span className={styles.srOnly}>جارٍ تحويلك إلى تسجيل الدخول</span></main>;
+ if(!ready)return <main className={styles.loading} aria-busy="true"><div className={styles.accessSkeleton}><i/><i/><i/></div></main>;
+ if(!user)return <main className={styles.loading} aria-busy="true"><div className={styles.accessSkeleton}><i/><i/></div></main>;
  if(!["admin","owner"].includes(role))return <main className={styles.denied}><h1>لا تملك صلاحية الوصول</h1><p>هذه المنطقة مخصصة لإدارة المنصة.</p><Link href="/dashboard">العودة إلى لوحة المطور</Link></main>;
 
  return <div className={styles.shell} dir="rtl">
   <header className={styles.header}>
-   <div><small>NOX APIS / NEXUS OF XPERIENCE</small><h1>{TABS.find(t=>t.id===tab)?.label}</h1><span className={styles.roleLabel}>{role==="owner"?"مالك المنصة":"مشرف المنصة"} · {user.email}</span></div>
+   <div className={styles.headerIdentity}><span className={styles.eyebrow}>NOX / PLATFORM CONTROL</span><h1>{TABS.find(t=>t.id===tab)?.label}</h1><span className={styles.roleLabel}>{role==="owner"?"مالك المنصة":"مشرف المنصة"} <b/> {user.email}</span></div>
    <div className={styles.headerActions}><button onClick={()=>void load()} disabled={busy}>تحديث البيانات</button><Link href="/dashboard">لوحة المطور</Link></div>
   </header>
   <nav className={styles.adminTabs} role="tablist" aria-label="أقسام إدارة المنصة" aria-orientation="horizontal">{TABS.map((t,index)=><button type="button" key={t.id} id={"admin-tab-"+t.id} role="tab" aria-selected={tab===t.id} aria-controls="admin-tab-panel" tabIndex={tab===t.id?0:-1} onClick={()=>setTab(t.id)} onKeyDown={event=>{let next=index;if(event.key==="ArrowLeft")next=(index+1)%TABS.length;else if(event.key==="ArrowRight")next=(index-1+TABS.length)%TABS.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=TABS.length-1;else return;event.preventDefault();setTab(TABS[next].id);document.getElementById("admin-tab-"+TABS[next].id)?.focus()}} className={tab===t.id?styles.active:""}>{t.label}</button>)}</nav>
   <section className={styles.main} id="admin-tab-panel" role="tabpanel" aria-labelledby={"admin-tab-"+tab} tabIndex={0}>
-   {error&&<div className={styles.error}>{error}</div>}{notice&&<div className={styles.notice}>{notice}</div>}{busy&&<div className={styles.skeletonLoading} role="status" aria-label="جارٍ التحميل"><div className={styles.skeletonLine}/><div className={styles.skeletonGrid}><i/><i/><i/></div><div className={styles.skeletonPanel}/></div>}
-   {tab==="overview"&&<><div className={styles.stats}><article><small>المستخدمون</small><strong>{profiles.length}</strong></article><article><small>المشرفون</small><strong>{profiles.filter(p=>p.role==="admin").length}</strong></article><article><small>الخدمات النشطة</small><strong>{services.filter(s=>s.status==="active"&&!s.archived_at).length}</strong></article><article><small>الحوادث المفتوحة</small><strong>{incidents.filter(i=>i.status!=="resolved").length}</strong></article><article><small>نوافذ الصيانة المفعلة</small><strong>{maintenance.filter(m=>m.enabled).length}</strong></article></div><section className={styles.panel}><h2>آخر عمليات الإدارة</h2>{audit.slice(0,8).map(a=><div className={styles.auditRow} key={a.id}><b>{a.action}</b><span>{a.entity_type} · {a.entity_id||"—"}</span><time>{date(a.created_at)}</time></div>)}{!audit.length&&<p className={styles.empty}>لا توجد عمليات مسجلة بعد.</p>}</section></>}
+   {error&&<div className={styles.error}>{error}</div>}{notice&&<div className={styles.notice}>{notice}</div>}
+   {tab==="overview"&&<><div className={styles.stats}>{dataLoading?<>{[1,2,3,4,5].map(x=><article className={styles.statSkeleton} key={x}><i/><b/></article>)}</>:<><article><small>المستخدمون</small><strong>{profiles.length}</strong></article><article><small>المشرفون</small><strong>{profiles.filter(p=>p.role==="admin").length}</strong></article><article><small>الخدمات النشطة</small><strong>{services.filter(s=>s.status==="active"&&!s.archived_at).length}</strong></article><article><small>الحوادث المفتوحة</small><strong>{incidents.filter(i=>i.status!=="resolved").length}</strong></article><article><small>نوافذ الصيانة المفعلة</small><strong>{maintenance.filter(m=>m.enabled).length}</strong></article></>}</div><section className={styles.panel}><h2>آخر عمليات الإدارة</h2>{dataLoading?<div className={styles.rowSkeletons}>{Array.from({length:5},(_,i)=><i key={i}/>)}</div>:audit.slice(0,8).map(a=><div className={styles.auditRow} key={a.id}><b>{a.action}</b><span>{a.entity_type} · {a.entity_id||"—"}</span><time>{date(a.created_at)}</time></div>)}{!audit.length&&<p className={styles.empty}>لا توجد عمليات مسجلة بعد.</p>}</section></>}
    {tab==="analytics"&&<section className={styles.panel}>
     <div className={styles.toolbar}><h2>تحليلات المنصة</h2><div className={styles.actions}><button onClick={()=>exportAnalytics("csv")} disabled={!analytics}>تصدير CSV</button><button onClick={()=>exportAnalytics("json")} disabled={!analytics}>تصدير JSON</button><button onClick={()=>window.print()}>تصدير PDF / طباعة</button></div></div>
     <div className={styles.formGrid}>
@@ -447,7 +451,7 @@ export default function AdminConsole(){
      <label>HTTP Status<select value={analyticsStatus} onChange={e=>setAnalyticsStatus(e.target.value)}><option value="">كل الحالات</option>{["200","201","400","401","403","404","408","429","500","502","503","504"].map(x=><option key={x} value={x}>{x}</option>)}</select></label>
      <div className={styles.actions}><button className={styles.primary} onClick={()=>void loadAnalytics()} disabled={busy}>تطبيق الفلاتر</button></div>
     </div>
-    {analytics&&<><div className={styles.stats}><article><small>طلبات فعلية</small><strong>{analytics.totals.requests.toLocaleString("en-US")}</strong></article><article><small>Weighted Usage</small><strong>{analytics.totals.weightedUsage.toLocaleString("en-US")}</strong></article><article><small>نسبة النجاح</small><strong>{analytics.totals.successRate===null?"—":analytics.totals.successRate+"%"}</strong></article><article><small>الأخطاء</small><strong>{analytics.totals.errors.toLocaleString("en-US")}</strong></article><article><small>متوسط الاستجابة</small><strong>{analytics.totals.avgLatency===null?"—":analytics.totals.avgLatency+" ms"}</strong></article><article><small>المستخدمون النشطون</small><strong>{analytics.users.length}</strong></article></div>
+    {analytics&&<><div className={styles.stats}>{analyticsLoading?<>{[1,2,3,4,5,6].map(x=><article className={styles.statSkeleton} key={x}><i/><b/></article>)}</>:<><article><small>طلبات فعلية</small><strong>{analytics.totals.requests.toLocaleString("en-US")}</strong></article><article><small>Weighted Usage</small><strong>{analytics.totals.weightedUsage.toLocaleString("en-US")}</strong></article><article><small>نسبة النجاح</small><strong>{analytics.totals.successRate===null?"—":analytics.totals.successRate+"%"}</strong></article><article><small>الأخطاء</small><strong>{analytics.totals.errors.toLocaleString("en-US")}</strong></article><article><small>متوسط الاستجابة</small><strong>{analytics.totals.avgLatency===null?"—":analytics.totals.avgLatency+" ms"}</strong></article><article><small>المستخدمون النشطون</small><strong>{analytics.users.length}</strong></article></>}</div>
     <div className={styles.analyticsGrid}><section><h3>الاستخدام اليومي</h3>{(analyticsDays===1?analytics.hourly.map(x=>({date:x.hour,requests:x.requests})):analytics.daily.map(x=>({date:x.date,requests:x.requests}))).map((x,i,arr)=><div className={styles.barRow} key={x.date}><span>{analyticsDays===1?x.date.slice(11,16):x.date}</span><div><i style={{width:Math.max(2,x.requests/Math.max(1,...arr.map(v=>v.requests))*100)+"%"}}/></div><b>{x.requests}</b></div>)}</section>
     <section><h3>توزيع الخدمات</h3>{analytics.services.map(x=><div className={styles.barRow} key={x.slug}><span>{x.name}</span><div><i style={{width:Math.max(2,x.weightedUsage/Math.max(1,...analytics.services.map(v=>v.weightedUsage))*100)+"%"}}/></div><b>{x.weightedUsage}</b></div>)}</section></div>
     <div className={styles.tableWrap}><h3>استهلاك المستخدمين</h3><table><thead><tr><th>المستخدم</th><th>الطلبات</th><th>Weighted Usage</th><th>الأخطاء</th></tr></thead><tbody>{analytics.users.map(x=><tr key={x.userId}><td><b>{x.name}</b><small>{x.email}</small></td><td>{x.requests}</td><td>{x.weightedUsage}</td><td>{x.errors}</td></tr>)}</tbody></table></div>
@@ -500,7 +504,7 @@ export default function AdminConsole(){
      <div className={styles.tableWrap}><table><thead><tr><th>التوقيت</th><th>المستخدم</th><th>المفتاح</th><th>المؤسسة / المشروع</th><th>الخدمة / Method</th><th>HTTP</th><th>الزمن</th><th>الوزن</th></tr></thead><tbody>
       {requestLogs.map(x=><tr key={x.id}><td>{date(x.createdAt)}</td><td><b>{x.displayName||"حساب"}</b><small>{x.email||x.userId||"—"}</small></td><td>{x.keyLabel||"—"}</td><td><small>{scopeOrganizations.find(o=>o.id===x.organizationId)?.name||x.organizationId||"—"}</small><small>{scopeProjects.find(p=>p.id===x.projectId)?.name||x.projectId||"كل المشاريع"}</small></td><td><b>{x.service}</b><small dir="ltr">{x.method}</small></td><td>{x.status??"—"}</td><td>{x.latency===null?"—":x.latency+" ms"}</td><td>{x.weight}</td></tr>)}
      </tbody></table></div>
-     {!requestLogs.length&&<p className={styles.empty}>لا توجد طلبات مطابقة للفلاتر في الفترة المحددة.</p>}
+     {!requestLogsLoading&&!requestLogs.length&&<p className={styles.empty}>لا توجد طلبات مطابقة للفلاتر في الفترة المحددة.</p>}
      <div className={styles.actions}><button disabled={busy||requestLogsPage<=1} onClick={()=>void loadRequestLogs(requestLogsPage-1)}>السابق</button><button disabled={busy||requestLogsPage>=requestLogsTotalPages} onClick={()=>void loadRequestLogs(requestLogsPage+1)}>التالي</button></div>
     </section>}
    {tab==="audit"&&<section className={styles.panel}>
@@ -514,8 +518,8 @@ export default function AdminConsole(){
       <div className={styles.actions}><button className={styles.primary} disabled={busy} onClick={()=>void loadAuditLogs(1)}>تطبيق الفلاتر</button><button onClick={()=>{setAuditHours(0);setAuditActor("");setAuditAction("");setAuditEntityType("");setAuditQuery("");}}>إعادة ضبط</button></div>
      </div>
      <div className={styles.toolbar}><strong>{auditRowsTotal.toLocaleString("en-US")} عملية</strong><span className={styles.hint}>الصفحة {auditRowsPage} من {auditRowsTotalPages}</span></div>
-     {auditRows.map(a=><div className={styles.auditRow} key={a.id}><b>{a.action}</b><span>{a.entityType} · {a.entityId||"—"}</span><small>{a.actorName||"حساب غير متاح"} · {a.actorEmail||a.actorId||"—"}</small><small>{JSON.stringify(a.details||{})}</small><time>{date(a.createdAt)}</time></div>)}
-     {!auditRows.length&&<p className={styles.empty}>لا توجد عمليات مطابقة للفلاتر.</p>}
+     {auditLoading?<div className={styles.rowSkeletons}>{Array.from({length:6},(_,i)=><i key={i}/>)}</div>:auditRows.map(a=><div className={styles.auditRow} key={a.id}><b>{a.action}</b><span>{a.entityType} · {a.entityId||"—"}</span><small>{a.actorName||"حساب غير متاح"} · {a.actorEmail||a.actorId||"—"}</small><small>{JSON.stringify(a.details||{})}</small><time>{date(a.createdAt)}</time></div>)}
+     {!auditLoading&&!auditRows.length&&<p className={styles.empty}>لا توجد عمليات مطابقة للفلاتر.</p>}
      <div className={styles.actions}><button disabled={busy||auditRowsPage<=1} onClick={()=>void loadAuditLogs(auditRowsPage-1)}>السابق</button><button disabled={busy||auditRowsPage>=auditRowsTotalPages} onClick={()=>void loadAuditLogs(auditRowsPage+1)}>التالي</button></div>
     </section>}{tab==="monitor"&&<section className={styles.panel}><h2>إدارة الحوادث</h2><p className={styles.hint}>التحديثات والوصف الأولي تظهر في صفحة الحالة العامة. لا تضع أسرارًا أو تفاصيل تشخيص داخلية هنا.</p>
     <div className={styles.form}>
