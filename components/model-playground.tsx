@@ -33,12 +33,13 @@ export default function ModelPlayground() {
     setThreads(current => ({ ...current, [model]: next(current[model]) }));
   }
 
-  async function sendPrompt(prompt: string) {
+  async function sendPrompt(prompt: string, previous: Thread): Promise<Thread> {
     const started = performance.now();
-    const previous = threads[model];
     const userMessage: Message = { id: id(), role: "user", content: prompt, createdAt: Date.now() };
+    const withUser: Thread = { ...previous, messages: [...previous.messages, userMessage] };
+    setThreads(current => ({ ...current, [model]: withUser }));
     updateThread(current => ({ ...current, messages: [...current.messages, userMessage] }));
-    const history = [...previous.messages, userMessage].filter(item => item.role === "user" || item.role === "assistant");
+    const history = withUser.messages.filter(item => item.role === "user" || item.role === "assistant");
     let payload: Record<string, unknown>;
     if (model === "gemini") {
       payload = { prompt, instruction: system.trim() || undefined, sessionId: previous.sessionId || undefined };
@@ -72,14 +73,9 @@ export default function ModelPlayground() {
     if (typeof result !== "string" || !result.trim()) throw new Error("الخدمة لم تُرجع نصًا صالحًا.");
     const assistantMessage: Message = { id: id(), role: "assistant", content: result, createdAt: Date.now() };
     const nextSession = typeof data.sessionId === "string" ? data.sessionId : previous.sessionId;
-    setThreads(current => ({
-      ...current,
-      [model]: {
-        messages: [...current[model].messages, assistantMessage],
-        sessionId: nextSession,
-        latency: Math.round(performance.now() - started),
-      },
-    }));
+    const nextThread: Thread = { messages: [...withUser.messages, assistantMessage], sessionId: nextSession, latency: Math.round(performance.now() - started) };
+    setThreads(current => ({ ...current, [model]: nextThread }));
+    return nextThread;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -90,7 +86,8 @@ export default function ModelPlayground() {
     setError("");
     setDrafts([""]);
     try {
-      for (const prompt of prompts) await sendPrompt(prompt);
+      let workingThread = threads[model];
+      for (const prompt of prompts) workingThread = await sendPrompt(prompt, workingThread);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "حدث خطأ غير متوقع.");
     } finally {
