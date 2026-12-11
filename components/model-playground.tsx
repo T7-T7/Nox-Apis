@@ -4,7 +4,7 @@ import { useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 
 type ModelId = "chatgpt" | "gemini" | "gptfree";
 type Role = "user" | "assistant";
-type Message = { id: string; role: Role; content: string; createdAt: number; editing?: boolean };
+type Message = { id: string; role: Role; content: string; createdAt: number };
 type Thread = { messages: Message[]; sessionId: string | null; latency: number | null };
 const MODELS: { id: ModelId; label: string; model: string; endpoint: string; description: string }[] = [
   { id: "chatgpt", label: "ChatGPT", model: "GPT-6", endpoint: "/api/v1/ai/chatgpt", description: "محادثة GPT-6" },
@@ -38,7 +38,6 @@ export default function ModelPlayground() {
     const userMessage: Message = { id: id(), role: "user", content: prompt, createdAt: Date.now() };
     const withUser: Thread = { ...previous, messages: [...previous.messages, userMessage] };
     setThreads(current => ({ ...current, [model]: withUser }));
-    updateThread(current => ({ ...current, messages: [...current.messages, userMessage] }));
     const history = withUser.messages.filter(item => item.role === "user" || item.role === "assistant");
     let payload: Record<string, unknown>;
     if (model === "gemini") {
@@ -106,10 +105,6 @@ export default function ModelPlayground() {
     if (busy) return;
     setThreads(current => ({ ...current, [model]: { ...EMPTY_THREAD } }));
     setError("");
-  }
-
-  function updateMessage(messageId: string, content: string) {
-    updateThread(current => ({ ...current, messages: current.messages.map(item => item.id === messageId ? { ...item, content } : item) }));
   }
 
   function removeMessage(messageId: string) {
