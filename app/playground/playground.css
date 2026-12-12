@@ -91,3 +91,8 @@
  .pg-delete{width:41px;height:41px}
  .pg-submit{width:42%;height:42px;font-size:12px}
 }
+
+.pg-brand{display:inline-flex;align-items:center;gap:7px}
+.pg-brand>span{font-size:inherit;font-weight:750;letter-spacing:inherit}
+.pg-brand-mark{width:25px;height:25px;flex:0 0 25px;color:#e8e8ea}
+@media(max-width:600px){.pg-brand-mark{width:22px;height:22px;flex-basis:22px}}
