@@ -189,3 +189,43 @@
  .pg-select-arrows{left:12px!important}
  .pg-model-picker select{padding-right:13px!important;padding-left:34px!important}
 }
+
+
+/* Remove the grey action-strip surface: controls sit directly on Nox black. */
+.nox-playground,
+.nox-playground-page,
+.pg-workspace,
+.pg-composer,
+.pg-actions,
+.pg-left-actions{
+  background-color:#000!important;
+}
+.pg-actions{
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.pg-submit,
+.pg-add,
+.pg-delete{
+  background-color:#000!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.pg-submit:disabled,
+.pg-add:disabled,
+.pg-delete:disabled{
+  background-color:#000!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.pg-submit:hover:not(:disabled),
+.pg-add:hover:not(:disabled),
+.pg-delete:hover:not(:disabled){
+  background-color:#0a0a0a!important;
+}
+.pg-square,
+.pg-model-picker select,
+.pg-user-input{
+  background-color:#000!important;
+  background-image:none!important;
+}
