@@ -31,7 +31,7 @@ export default function ModelPlayground() {
     setThreads(value => ({ ...value, [model]: next(value[model]) }));
   }
 
-  async function sendPrompt(prompt: string, previous: Thread): Promise<Thread> {
+  function extractText(value: unknown): string {\n    if (typeof value === "string") {\n      const trimmed = value.trim();\n      if (trimmed.startsWith("{") && trimmed.endsWith("}")) {\n        try {\n          const parsed = JSON.parse(trimmed) as Record<string, unknown>;\n          if (parsed.success === true && typeof parsed.response === "string") return parsed.response;\n          if (parsed.success === true && parsed.result && typeof parsed.result === "object" && typeof (parsed.result as Record<string, unknown>).message === "string") return (parsed.result as Record<string, unknown>).message as string;\n        } catch { /* A normal model response may itself contain JSON. Keep it unchanged. */ }\n      }\n      return value;\n    }\n    if (value && typeof value === "object") {\n      const object = value as Record<string, unknown>;\n      if (typeof object.message === "string") return object.message;\n      if (typeof object.response === "string") return object.response;\n    }\n    return "";\n  }\n\n  async function sendPrompt(prompt: string, previous: Thread): Promise<Thread> {
     const started = performance.now();
     const userMessage: Message = { id: makeId(), role: "user", content: prompt };
     const withUser = { ...previous, messages: [...previous.messages, userMessage] };
