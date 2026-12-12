@@ -140,7 +140,7 @@ export default function ModelPlayground() {
         <label className="pg-model-picker">
           <select value={model} onChange={event => { setModel(event.target.value as ModelId); setError(""); setActiveMessage(null); }} disabled={busy}>
             {MODELS.map(item => <option value={item.id} key={item.id}>{item.model}</option>)}
-          </select><span className="pg-select-arrows">⌃<br/>⌄</span>
+          </select><span className="pg-select-arrows" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="m3 7 5-5 5 5M3 13l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
         </label>
         <button type="button" className={showCode ? "pg-square active" : "pg-square"} onClick={() => setShowCode(value => !value)} aria-label="عرض مسار الطلب"><CodeIcon/></button>
         <button type="button" className={showSettings ? "pg-square active" : "pg-square"} onClick={() => setShowSettings(value => !value)} aria-label="الإعدادات"><SettingsIcon/></button>
