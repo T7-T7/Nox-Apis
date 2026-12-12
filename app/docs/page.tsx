@@ -61,7 +61,7 @@ function Header() {
         <span className={styles.brandText}><strong>NOX</strong><small>NEXUS OF XPERIENCE</small></span><Mark />
       </Link>
       <nav className={styles.topNav} aria-label="التنقل الرئيسي">
-        <Link href="/">الرئيسية</Link><Link href="/playground">اختبار النماذج</Link><Link href="/api/openapi.json">مرجع API</Link>
+        <Link href="/">الرئيسية</Link><Link href="/docs" aria-current="page">المستندات</Link><Link href="/playground">اختبار النماذج</Link><Link href="/api/openapi.json">مرجع API</Link>
       </nav>
       <div className={styles.headerActions}>
         <Link className={styles.loginLink} href="/login">تسجيل الدخول</Link>
