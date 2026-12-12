@@ -24,3 +24,70 @@
 @media(max-width:600px){.pg-topbar{height:58px;gap:10px;padding:0 15px}.pg-brand{font-size:23px}.pg-project{font-size:11px;gap:6px}.pg-slash{font-size:12px}.pg-menu{width:32px}.pg-workspace{min-height:calc(100dvh - 112px);padding:13px 14px 8px}.pg-model-row{grid-template-columns:minmax(0,1fr) 56px 56px;gap:9px;margin-bottom:29px}.pg-model-picker{height:68px}.pg-model-picker select{padding-left:17px;font-size:16px}.pg-select-arrows{right:15px}.pg-square{width:56px;height:68px}.pg-system{grid-template-columns:112px minmax(0,1fr);gap:22px;padding:5px 42px 18px}.pg-system>label{font-size:12px}.pg-system textarea{font-size:13px}.pg-messages{padding:0 0 13px;gap:10px;min-height:190px}.pg-turn{padding:16px 18px 18px;border-radius:17px}.pg-turn.user{padding-top:15px;padding-bottom:16px}.pg-turn-head{font-size:12px;margin-bottom:13px}.pg-turn-content{font-size:14px}.pg-performance{padding:13px 0 22px;font-size:14px;gap:15px}.pg-performance>b{font-size:30px}.pg-composer{padding:0 0 9px;gap:9px}.pg-user-input{padding:17px 18px 14px;border-radius:19px}.pg-input-label{font-size:12px;margin-bottom:14px}.pg-user-input textarea{font-size:14px}.pg-actions{padding:10px 0 2px}.pg-add{height:54px;padding:0 17px;font-size:15px}.pg-delete{width:54px;height:54px}.pg-left-actions{gap:10px}.pg-submit{width:43%;height:56px;font-size:16px}}
 @media(max-width:370px){.pg-topbar{gap:7px;padding:0 10px}.pg-project{font-size:10px}.pg-system{grid-template-columns:72px minmax(0,1fr);gap:12px;padding-left:22px;padding-right:22px}.pg-model-row{grid-template-columns:minmax(0,1fr) 49px 49px}.pg-square{width:49px}.pg-submit{width:40%}}
 @media(prefers-reduced-motion:reduce){.nox-playground-page *{animation:none!important;transition:none!important}}
+
+
+/* Compact Nox control scale: aligned with the existing keys and account UI. */
+.pg-topbar{height:58px;gap:12px;padding-inline:20px}
+.pg-brand{font-size:23px}
+.pg-project{font-size:12px;gap:8px}
+.pg-menu{width:36px;height:36px}
+.pg-menu i{width:21px}
+.pg-workspace{width:min(100%,960px);padding:14px 20px 8px}
+.pg-model-row{grid-template-columns:minmax(0,1fr) 44px 44px;gap:9px;margin-bottom:23px}
+.pg-model-picker{height:44px}
+.pg-model-picker select{padding-inline:15px 38px;border-radius:9px;font-size:14px;font-weight:600}
+.pg-select-arrows{right:13px;top:8px;font-size:12px;line-height:10px}
+.pg-square{width:44px;height:44px;border-radius:9px}
+.pg-square svg{width:17px;height:17px}
+.pg-code,.pg-settings{margin-top:-12px;padding:10px 12px;border-radius:9px}
+.pg-system{grid-template-columns:78px minmax(0,1fr);gap:14px;padding:4px 38px 13px}
+.pg-system>label{padding-top:6px;font-size:11px}
+.pg-system textarea{min-height:34px;font-size:12px;line-height:1.7}
+.pg-messages{gap:8px;padding:0 10px 10px;min-height:160px}
+.pg-turn{padding:13px 17px 15px;border-radius:12px}
+.pg-turn.user{padding-top:12px;padding-bottom:13px}
+.pg-turn-head{min-height:20px;margin-bottom:10px;font-size:11px}
+.pg-turn-content{font-size:13px;line-height:1.7}
+.pg-turn-actions button{width:27px;height:27px}
+.pg-turn-actions svg{width:15px;height:15px}
+.pg-performance{gap:14px;padding:10px 0 16px;font-size:13px}
+.pg-performance>b{font-size:25px}
+.pg-error{margin:0 10px 10px;padding:9px 11px;font-size:11px}
+.pg-composer{gap:8px;padding:0 6px 9px}
+.pg-user-input{padding:13px 15px 11px;border-radius:12px}
+.pg-input-label{margin-bottom:9px;font-size:11px}
+.pg-input-label button{width:24px;height:24px}
+.pg-input-label svg{width:15px;height:15px}
+.pg-user-input textarea{min-height:38px;font-size:13px;line-height:1.65}
+.pg-actions{gap:10px;padding:9px 6px 2px}
+.pg-left-actions{gap:8px}
+.pg-add,.pg-delete{height:42px;gap:8px;padding:0 13px;border-radius:9px;font-size:13px}
+.pg-add svg,.pg-delete svg{width:16px;height:16px}
+.pg-delete{width:42px;padding:0}
+.pg-submit{width:min(38%,230px);height:43px;border-width:1.5px;font-size:13px}
+@media(max-width:600px){
+ .pg-topbar{height:54px;gap:8px;padding-inline:12px}
+ .pg-brand{font-size:21px}
+ .pg-project{font-size:10px;gap:5px}
+ .pg-menu{width:32px;height:32px}
+ .pg-menu i{width:19px}
+ .pg-workspace{min-height:calc(100dvh - 108px);padding:12px 12px 7px}
+ .pg-model-row{grid-template-columns:minmax(0,1fr) 42px 42px;gap:7px;margin-bottom:20px}
+ .pg-model-picker{height:43px}
+ .pg-model-picker select{font-size:13px}
+ .pg-square{width:42px;height:43px}
+ .pg-square svg{width:16px;height:16px}
+ .pg-system{grid-template-columns:70px minmax(0,1fr);gap:10px;padding:4px 22px 12px}
+ .pg-messages{padding:0 2px 9px;min-height:145px}
+ .pg-turn{padding:12px 14px 13px;border-radius:11px}
+ .pg-turn-head{margin-bottom:9px;font-size:10px}
+ .pg-turn-content{font-size:12px;line-height:1.7}
+ .pg-performance{padding:9px 0 14px;font-size:12px}
+ .pg-performance>b{font-size:23px}
+ .pg-user-input{padding:12px 14px 10px;border-radius:12px}
+ .pg-input-label{font-size:10px;margin-bottom:8px}
+ .pg-user-input textarea{font-size:12px;min-height:35px}
+ .pg-add{height:41px;padding:0 12px;font-size:12px}
+ .pg-delete{width:41px;height:41px}
+ .pg-submit{width:42%;height:42px;font-size:12px}
+}
