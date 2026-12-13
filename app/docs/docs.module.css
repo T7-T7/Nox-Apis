@@ -50,8 +50,9 @@
 .hero>p{max-width:720px;margin:0;color:#aaa;font-size:13px;line-height:2.1}
 .heroLinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
 .primaryButton,.secondaryButton{min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 13px;border:1px solid #333;border-radius:6px;font-size:11px;font-weight:600}
-.primaryButton{background:#ededed;border-color:#ededed;color:#050505}
-.primaryButton:hover{background:#fff}
+.primaryButton{background:#ededed;border-color:#ededed;color:#050505!important;-webkit-text-fill-color:#050505}
+.heroLinks a.primaryButton,.heroLinks a.primaryButton:link,.heroLinks a.primaryButton:visited{color:#050505!important;-webkit-text-fill-color:#050505}
+.heroLinks a.primaryButton:hover{background:#fff;color:#050505!important;-webkit-text-fill-color:#050505}
 .primaryButton b{font-size:14px}
 .secondaryButton{background:#090909;color:#ddd}
 .secondaryButton:hover{background:#111;border-color:#555}
