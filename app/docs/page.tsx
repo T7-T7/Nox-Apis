@@ -71,7 +71,7 @@ type Account = { name: string; email: string; avatar: string | null };
 
 export default function DocsPage() {
   const [account, setAccount] = useState<Account>({ name: "", email: "", avatar: null });
-  const [category, setCategory] = useState<"models" | "images">("models");
+  const [selectedService, setSelectedService] = useState<"gemini" | "gptfree" | "gpt6" | "starx">("gemini");
   const [categoryMenu, setCategoryMenu] = useState(false);
   const supabase = useMemo(() => getSupabaseBrowserClient(), []);
   useEffect(() => {
@@ -93,7 +93,7 @@ export default function DocsPage() {
   const [active, setActive] = useState("overview");
   const [language, setLanguage] = useState<keyof typeof snippets>("javascript");
   const [feedback, setFeedback] = useState("");
-  const visibleSections = useMemo(() => sections.filter(item => category === "models" ? item.id !== "starx" : item.id === "overview" || item.id === "authentication" || item.id === "starx" || item.id === "errors" || item.id === "resources"), [category]);
+  const visibleSections = useMemo(() => sections.filter(item => item.id !== "gemini" && item.id !== "gptfree" && item.id !== "gpt6" && item.id !== "starx" || item.id === selectedService), [selectedService]);
   const filtered = useMemo(() => visibleSections.filter(item => (item.label + " " + item.group).toLowerCase().includes(query.trim().toLowerCase())), [query, visibleSections]);
   const groups = [...new Set(filtered.map(item => item.group))];
 
@@ -113,10 +113,10 @@ export default function DocsPage() {
       <main className={styles.content}>
         <div className={styles.breadcrumb}><span>مساحة العمل</span><i>/</i><strong>المستندات</strong></div>
         <div className={styles.categoryBar}>
-          <div><span className={styles.categoryEyebrow}>مركز توثيق Nox</span><strong>{category === "models" ? "توثيق النماذج" : "توثيق الصور"}</strong><small>اختر نوع التوثيق لعرض الصفحات المرتبطة به فقط.</small></div>
-          <button type="button" className={styles.categoryTrigger} aria-expanded={categoryMenu} onClick={() => setCategoryMenu(value => !value)}>{category === "models" ? "توثيق النماذج" : "توثيق الصور"}<span>⌄</span></button>
+          <div><span className={styles.categoryEyebrow}>مركز توثيق Nox</span><strong>{({gemini:"Gemini",gptfree:"GPTFree",gpt6:"GPT-6",starx:"Star X"} as const)[selectedService]}</strong><small>اختر الخدمة لعرض توثيقها وأمثلة الطلب والاستجابة الخاصة بها.</small></div>
+          <button type="button" className={styles.categoryTrigger} aria-expanded={categoryMenu} onClick={() => setCategoryMenu(value => !value)}>{({gemini:"Gemini",gptfree:"GPTFree",gpt6:"GPT-6",starx:"Star X"} as const)[selectedService]}<span>⌄</span></button>
         </div>
-        {categoryMenu ? <><button type="button" className={styles.sheetBackdrop} aria-label="إغلاق القائمة" onClick={() => setCategoryMenu(false)} /><div className={styles.categorySheet} role="dialog" aria-modal="true" aria-label="اختيار نوع التوثيق"><div className={styles.sheetHandle}/><div className={styles.sheetTitle}>نوع التوثيق</div><button type="button" className={category === "models" ? styles.sheetChoiceActive : styles.sheetChoice} onClick={() => { setCategory("models"); setCategoryMenu(false); setActive("overview"); }}>توثيق النماذج<span>شرح واجهات النماذج النصية</span>{category === "models" ? "✓" : ""}</button><button type="button" className={category === "images" ? styles.sheetChoiceActive : styles.sheetChoice} onClick={() => { setCategory("images"); setCategoryMenu(false); setActive("starx"); }}>توثيق الصور<span>إنشاء الصور وتعديلها</span>{category === "images" ? "✓" : ""}</button></div></> : null}
+        {categoryMenu ? <><button type="button" className={styles.sheetBackdrop} aria-label="إغلاق القائمة" onClick={() => setCategoryMenu(false)} /><div className={styles.categorySheet} role="dialog" aria-modal="true" aria-label="اختيار نوع التوثيق"><div className={styles.sheetHandle}/><div className={styles.sheetTitle}>اختر الخدمة</div>{([{id:"gemini",label:"Gemini",desc:"توليد النصوص ومتابعة الجلسات"},{id:"gptfree",label:"GPTFree",desc:"توليد النصوص وسجل المحادثة"},{id:"gpt6",label:"GPT-6",desc:"محادثات GPT-6"},{id:"starx",label:"Star X",desc:"إنشاء الصور وتعديلها"}] as const).map(service => <button key={service.id} type="button" className={selectedService === service.id ? styles.sheetChoiceActive : styles.sheetChoice} onClick={() => { setSelectedService(service.id); setCategoryMenu(false); setActive(service.id); }}>{service.label}<span>{service.desc}</span>{selectedService === service.id ? "✓" : ""}</button>)}</div></> : null}
         <section id="overview" className={styles.hero}>
           <span className={styles.eyebrow}><i/> توثيق المطورين · NOX APIS</span>
           <h1>ابدأ البناء مع <span>Nox</span>.</h1>
@@ -147,7 +147,7 @@ export default function DocsPage() {
           <CodeBlock code={snippets[language]} language={language}/>
         </section>
 
-        {category === "models" ? <section id="gemini" className={styles.section}>
+        {selectedService === "gemini" ? <section id="gemini" className={styles.section}>
           <div className={styles.serviceTitle}><div><span>03 / TEXT SERVICE</span><h2>Gemini</h2><p>توليد النصوص مع إمكانية متابعة سياق الجلسة.</p></div><code dir="ltr">POST /api/v1/ai/gemini</code></div>
           <h3 className={styles.subheading}>جسم الطلب</h3>
           <CodeBlock code={JSON.stringify({prompt:"اشرح الفرق بين let و const",instruction:"أجب باللغة العربية"},null,2)}/>
@@ -156,7 +156,7 @@ export default function DocsPage() {
           <CodeBlock code={JSON.stringify({success:true,response:"النص الناتج من النموذج",sessionId:"ENCRYPTED_SESSION_VALUE",method:"gemini-web",conversationId:null,responseId:null,access:"api_key"},null,2)}/>
         </section> : null}
 
-        {category === "models" ? <section id="gptfree" className={styles.section}>
+        {selectedService === "gptfree" ? <section id="gptfree" className={styles.section}>
           <div className={styles.serviceTitle}><div><span>04 / TEXT SERVICE</span><h2>GPTFree</h2><p>توليد النص مع إمكانية إرسال سجل محادثة سابق.</p></div><code dir="ltr">POST /api/v1/ai/gptfree</code></div>
           <h3 className={styles.subheading}>جسم الطلب</h3>
           <CodeBlock code={JSON.stringify({message:"اشرح REST API",history:[{type:"user",content:"ما معنى HTTP؟"},{type:"assistant",content:"هو بروتوكول اتصال..."}]},null,2)}/>
@@ -165,7 +165,7 @@ export default function DocsPage() {
           <CodeBlock code={JSON.stringify({success:true,response:"النص الناتج",provider:"gptfree",access:"api_key"},null,2)}/>
         </section> : null}
 
-        {category === "models" ? <section id="gpt6" className={styles.section}>
+        {selectedService === "gpt6" ? <section id="gpt6" className={styles.section}>
           <div className={styles.serviceTitle}><div><span>05 / TEXT SERVICE</span><h2>GPT-6</h2><p>محادثة نصية مع إمكانية متابعة الجلسة نفسها.</p></div><code dir="ltr">POST /api/v1/ai/chatgpt</code></div>
           <h3 className={styles.subheading}>جسم الطلب</h3>
           <CodeBlock code={JSON.stringify({message:"اشرح async/await",model:"GPT-6"},null,2)}/>
@@ -175,7 +175,7 @@ export default function DocsPage() {
           <div className={styles.notice}><b>ملاحظة تنفيذ</b><p>مسار GPT-6 يعتمد على واجهة ChatGPT Web داخلية غير رسمية، وليس OpenAI API الرسمية. قد يتغير هذا التنفيذ أو يتوقف دون إشعار.</p></div>
         </section> : null}
 
-        {category === "images" ? <section id="starx" className={styles.section}>
+        {selectedService === "starx" ? <section id="starx" className={styles.section}>
           <div className={styles.serviceTitle}><div><span>06 / IMAGE SERVICE</span><h2>Star X</h2><p>إنشاء الصور وتعديل المشهد والخلفية والإضاءة.</p></div><code dir="ltr">POST /api/v1/ai/star-x</code></div>
           <h3 className={styles.subheading}>الإجراءات المدعومة</h3>
           <div className={styles.fieldTable}><div><b>generate-image</b><span>إنشاء صورة من وصف نصي؛ لا يحتاج imageUrl.</span></div><div><b>edit-scene</b><span>تعديل مشهد؛ يحتاج imageUrl وprompt.</span></div><div><b>change-background</b><span>تغيير الخلفية؛ يحتاج imageUrl وprompt.</span></div><div><b>improve-lighting</b><span>تحسين الإضاءة؛ يحتاج imageUrl ولا يحتاج prompt.</span></div></div>
@@ -194,7 +194,7 @@ export default function DocsPage() {
           <div className={styles.resources}><Link href="/api/openapi.json"><span><b>OpenAPI 3.1</b><small>المواصفات الآلية الكاملة للواجهات</small></span><i>↗</i></Link><Link href="/docs.md"><span><b>Markdown</b><small>نسخة نصية من توثيق Nox</small></span><i>↗</i></Link><Link href="/llms.txt"><span><b>LLM index</b><small>فهرس مختصر مخصص للأدوات والنماذج</small></span><i>↗</i></Link></div>
         </section>
 
-        <section className={styles.feedback}><strong>هل كانت هذه الصفحة مفيدة؟</strong><div>{["نعم","لا","لدي اقتراح"].map(value => <button key={value} type="button" onClick={() => setFeedback(value)} className={feedback === value ? styles.feedbackActive : ""}>{value}</button>)}</div>{feedback ? <span>شكرًا لملاحظتك.</span> : null}</section>
+        <section className={styles.feedback}><strong>هل كانت هذه الصفحة مفيدة؟</strong><div>{["نعم","لا"].map(value => <button key={value} type="button" onClick={() => setFeedback(value)} className={feedback === value ? styles.feedbackActive : ""}>{value}</button>)}<button type="button" onClick={() => setFeedback("لدي اقتراح")} className={feedback === "لدي اقتراح" ? styles.feedbackActive : ""}>لدي اقتراح</button></div>{feedback === "لدي اقتراح" ? <p>يمكنك إرسال اقتراحك عبر دعم Nox. لم يتم إعداد قناة استقبال الاقتراحات داخل المنصة بعد.</p> : feedback ? <span>شكرًا لملاحظتك.</span> : null}</section>
         <footer className={styles.footer}><span>© 2026 Bmg, Inc.</span><span>توثيق Nox API</span><Link href="/">العودة إلى Nox</Link></footer>
       </main>
     </div>
