@@ -194,7 +194,7 @@ export default function DocsPage() {
           <div className={styles.resources}><Link href="/api/openapi.json"><span><b>OpenAPI 3.1</b><small>المواصفات الآلية الكاملة للواجهات</small></span><i>↗</i></Link><Link href="/docs.md"><span><b>Markdown</b><small>نسخة نصية من توثيق Nox</small></span><i>↗</i></Link><Link href="/llms.txt"><span><b>LLM index</b><small>فهرس مختصر مخصص للأدوات والنماذج</small></span><i>↗</i></Link></div>
         </section>
 
-        <section className={styles.feedback}><strong>هل كانت هذه الصفحة مفيدة؟</strong><div>{["نعم","لا"].map(value => <button key={value} type="button" onClick={() => setFeedback(value)} className={feedback === value ? styles.feedbackActive : ""}>{value}</button>)}<button type="button" onClick={() => setFeedback("لدي اقتراح")} className={feedback === "لدي اقتراح" ? styles.feedbackActive : ""}>لدي اقتراح</button></div>{feedback === "لدي اقتراح" ? <p>يمكنك إرسال اقتراحك عبر دعم Nox. لم يتم إعداد قناة استقبال الاقتراحات داخل المنصة بعد.</p> : feedback ? <span>شكرًا لملاحظتك.</span> : null}</section>
+        <section className={styles.feedback}><strong>هل كانت هذه الصفحة مفيدة؟</strong><div>{["نعم","لا"].map(value => <button key={value} type="button" onClick={() => setFeedback(value)} className={feedback === value ? styles.feedbackActive : ""}>{value}</button>)}</div>{feedback ? <span>شكرًا لملاحظتك.</span> : null}</section>
         <footer className={styles.footer}><span>© 2026 Bmg, Inc.</span><span>توثيق Nox API</span><Link href="/">العودة إلى Nox</Link></footer>
       </main>
     </div>
