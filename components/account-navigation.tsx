@@ -9,6 +9,7 @@ const links = [
   ["/dashboard", "نظرة عامة", "WORKSPACE"],
   ["/keys", "مفاتيح API", "DEVELOPMENT"],
   ["/playground", "اختبار النماذج", "DEVELOPMENT"],
+  ["/docs", "المستندات", "DEVELOPMENT"],
   ["/organizations", "المؤسسات", "WORKSPACE"],
   ["/settings", "الإعدادات", "ACCOUNT"],
 ] as const;
